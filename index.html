@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>موتشي-تشان | تعلّم اليابانية بتفاعل لطيف 🌸</title>
+    <title>موتشي-تشان | رفيقك الياباني التفاعلي 🌸</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,100 +31,60 @@
             user-select: none;
         }
 
-        .jp-font {
-            font-family: 'M PLUS Rounded 1c', sans-serif;
-        }
+        .jp-font { font-family: 'M PLUS Rounded 1c', sans-serif; }
 
         @keyframes float {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-7px) rotate(2deg); }
         }
-
         @keyframes breathe {
             0%, 100% { transform: scale(1, 1); }
             50% { transform: scale(1.04, 0.97); }
         }
-
         @keyframes blink {
             0%, 92%, 100% { transform: scaleY(1); }
             96% { transform: scaleY(0.08); }
         }
-
         @keyframes jumpJoy {
             0%, 100% { transform: translateY(0) scale(1); }
             35% { transform: translateY(-14px) scale(1.05, 0.95); }
             70% { transform: translateY(0) scale(0.96, 1.04); }
         }
-
         @keyframes popIn {
             0% { transform: scale(0.8); opacity: 0; }
             70% { transform: scale(1.06); opacity: 1; }
             100% { transform: scale(1); opacity: 1; }
         }
-
         @keyframes wiggle {
             0%, 100% { transform: rotate(0deg); }
             25% { transform: rotate(-6deg); }
             75% { transform: rotate(6deg); }
         }
-
         @keyframes petalFall {
             0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0.9; }
             50% { transform: translateY(50vh) translateX(25px) rotate(180deg); opacity: 0.8; }
             100% { transform: translateY(105vh) translateX(-15px) rotate(360deg); opacity: 0; }
         }
 
-        .animate-float {
-            animation: float 3.2s ease-in-out infinite;
-        }
-
-        .mochi-body-breathe {
-            transform-origin: 60px 72px;
-            animation: breathe 3.4s ease-in-out infinite;
-        }
-
-        .mochi-eyes-blink {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: blink 4.6s infinite;
-        }
-
-        .animate-jump {
-            animation: jumpJoy 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .animate-pop {
-            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        .animate-wiggle {
-            animation: wiggle 0.45s ease-in-out;
-        }
+        .animate-float { animation: float 3.2s ease-in-out infinite; }
+        .mochi-body-breathe { transform-origin: 60px 72px; animation: breathe 3.4s ease-in-out infinite; }
+        .mochi-eyes-blink { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+        .animate-jump { animation: jumpJoy 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .animate-pop { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .animate-wiggle { animation: wiggle 0.45s ease-in-out; }
 
         .kawaii-btn {
             transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
             box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
         }
-        .kawaii-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.14);
-        }
-        .kawaii-btn:active:not(:disabled) {
-            transform: translateY(3px);
-            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
-        }
+        .kawaii-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.14); }
+        .kawaii-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12); }
 
-        .sakura-btn {
-            background: linear-gradient(135deg, #FF8FAB 0%, #FB6F92 100%);
-            box-shadow: 0 4px 0 #D94E70;
-        }
+        .sakura-btn { background: linear-gradient(135deg, #FF8FAB 0%, #FB6F92 100%); box-shadow: 0 4px 0 #D94E70; }
         .sakura-btn:hover:not(:disabled) { box-shadow: 0 6px 0 #D94E70; }
         .sakura-btn:active:not(:disabled) { box-shadow: 0 1px 0 #D94E70; }
 
-        .matcha-btn {
-            background: linear-gradient(135deg, #52B788 0%, #40916C 100%);
-            box-shadow: 0 4px 0 #2D6A4F;
-        }
+        .matcha-btn { background: linear-gradient(135deg, #52B788 0%, #40916C 100%); box-shadow: 0 4px 0 #2D6A4F; }
         .matcha-btn:active:not(:disabled) { box-shadow: 0 1px 0 #2D6A4F; }
 
         .sakura-petal {
@@ -200,7 +160,7 @@
                 </span>
             </div>
 
-            <!-- ركن موتشي الحي + الحالة + التفاعل السريع -->
+            <!-- ركن موتشي الحي + الحالة + التفاعل + الدردشة بالذكاء الاصطناعي -->
             <div class="bg-gradient-to-l from-pink-50 via-rose-50/70 to-amber-50/60 p-3.5 sm:p-4 rounded-3xl border-2 border-pink-100 mb-6">
                 <div class="flex items-center gap-3 sm:gap-4">
                     <div id="mascot-wrapper" onclick="petMascot()" title="اضغط لمداعبة موتشي-تشان!"
@@ -220,13 +180,11 @@
                                 <ellipse cx="34" cy="72" rx="8" ry="5" fill="#FFB3C6" opacity="0.8"/>
                                 <ellipse cx="86" cy="72" rx="8" ry="5" fill="#FFB3C6" opacity="0.8"/>
 
-                                <!-- سعيد -->
                                 <g id="mascot-face-happy" class="mochi-eyes-blink">
                                     <path d="M38 62 Q43 55 48 62" fill="none" stroke="#2D3142" stroke-width="3.5" stroke-linecap="round"/>
                                     <path d="M72 62 Q77 55 82 62" fill="none" stroke="#2D3142" stroke-width="3.5" stroke-linecap="round"/>
                                     <path d="M53 72 Q60 80 67 72" fill="none" stroke="#2D3142" stroke-width="3.5" stroke-linecap="round"/>
                                 </g>
-                                <!-- متحمس -->
                                 <g id="mascot-face-excited" class="hidden mochi-eyes-blink">
                                     <circle cx="43" cy="60" r="5" fill="#2D3142"/>
                                     <circle cx="41.5" cy="58.5" r="1.8" fill="#FFFFFF"/>
@@ -234,19 +192,16 @@
                                     <circle cx="75.5" cy="58.5" r="1.8" fill="#FFFFFF"/>
                                     <path d="M52 71 Q60 85 68 71 Z" fill="#FF7597" stroke="#2D3142" stroke-width="2.5"/>
                                 </g>
-                                <!-- فضولي -->
                                 <g id="mascot-face-curious" class="hidden mochi-eyes-blink">
                                     <circle cx="43" cy="61" r="4.2" fill="#2D3142"/>
                                     <path d="M71 60 L82 57" stroke="#2D3142" stroke-width="3.5" stroke-linecap="round"/>
                                     <circle cx="62" cy="75" r="3.6" fill="#2D3142"/>
                                 </g>
-                                <!-- نعسان -->
                                 <g id="mascot-face-sleepy" class="hidden">
                                     <path d="M37 63 Q43 68 49 63" fill="none" stroke="#2D3142" stroke-width="3.5" stroke-linecap="round"/>
                                     <path d="M71 63 Q77 68 83 63" fill="none" stroke="#2D3142" stroke-width="3.5" stroke-linecap="round"/>
                                     <circle cx="60" cy="75" r="2.8" fill="#FF7597"/>
                                 </g>
-                                <!-- جائع -->
                                 <g id="mascot-face-hungry" class="hidden mochi-eyes-blink">
                                     <circle cx="43" cy="61" r="4.5" fill="#2D3142"/>
                                     <circle cx="77" cy="61" r="4.5" fill="#2D3142"/>
@@ -272,7 +227,7 @@
                     </div>
                 </div>
 
-                <!-- شريط التفاعل السريع مع موتشي -->
+                <!-- شريط التفاعل السريع -->
                 <div class="mt-3 pt-2.5 border-t border-pink-200/70 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="petMascot()" class="px-3 py-1 rounded-xl bg-white hover:bg-pink-100 border border-pink-200 text-xs font-extrabold text-pink-700 transition-colors">
@@ -286,6 +241,21 @@
                         </button>
                     </div>
                     <span class="text-[11px] font-bold text-slate-400">حالته محفوظة تلقائياً</span>
+                </div>
+
+                <!-- دردشة بسيطة مع موتشي عبر /api/mochi -->
+                <div class="mt-3 pt-3 border-t border-pink-200/70 space-y-2.5">
+                    <div id="mochi-chat-log" class="max-h-40 overflow-y-auto space-y-1.5 text-xs sm:text-sm bg-white/80 rounded-2xl p-2.5 border border-pink-100">
+                        <p class="text-slate-500 font-bold">اسأل موتشي أو جرّب كتابة كلمة يابانية (مثل: こんにちは).</p>
+                    </div>
+                    <form onsubmit="sendMochiChat(event)" class="flex gap-2">
+                        <input id="mochi-chat-input" type="text" maxlength="250" placeholder="اكتب لموتشي..."
+                            class="flex-grow rounded-xl border-2 border-pink-200 bg-white px-3 py-2 text-sm font-bold focus:outline-none focus:border-pink-400">
+                        <button id="mochi-chat-btn" type="submit"
+                            class="kawaii-btn sakura-btn text-white font-extrabold px-4 py-2 rounded-xl text-sm">
+                            إرسال
+                        </button>
+                    </form>
                 </div>
             </div>
 
@@ -540,7 +510,8 @@
             hunger: 80,
             energy: 80,
             lastSeen: Date.now(),
-            customSpeechActive: false
+            customSpeechActive: false,
+            chatHistory: []
         };
 
         function computeMoodFromStats() {
@@ -558,13 +529,14 @@
                 state.hunger = typeof saved.hunger === 'number' ? saved.hunger : 80;
                 state.energy = typeof saved.energy === 'number' ? saved.energy : 80;
                 state.lastSeen = saved.lastSeen || Date.now();
-
                 const elapsedMinutes = Math.max(0, (Date.now() - state.lastSeen) / 60000);
                 const decay = Math.min(35, Math.floor(elapsedMinutes * 0.5));
                 state.hunger = Math.max(10, state.hunger - decay);
                 state.energy = Math.max(10, state.energy - Math.floor(decay * 0.8));
                 state.mood = saved.mood && elapsedMinutes < 15 ? saved.mood : computeMoodFromStats();
             }
+            const savedChat = JSON.parse(localStorage.getItem('mochi_chat_short'));
+            if (Array.isArray(savedChat)) state.chatHistory = savedChat.slice(-6);
         } catch (e) {}
 
         function saveProgress() {
@@ -590,38 +562,24 @@
                 const now = audioCtx.currentTime;
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
+                osc.connect(gain); gain.connect(audioCtx.destination);
 
                 if (type === 'pop') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(520, now);
-                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
-                    gain.gain.setValueAtTime(0.18, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+                    gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
                     osc.start(now); osc.stop(now + 0.1);
                 } else if (type === 'chime') {
                     osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(587.33, now);
-                    osc.frequency.setValueAtTime(783.99, now + 0.1);
-                    osc.frequency.setValueAtTime(1046.50, now + 0.2);
-                    gain.gain.setValueAtTime(0.2, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.frequency.setValueAtTime(587.33, now); osc.frequency.setValueAtTime(783.99, now + 0.1); osc.frequency.setValueAtTime(1046.50, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
                     osc.start(now); osc.stop(now + 0.45);
                 } else if (type === 'boop') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(260, now);
-                    osc.frequency.linearRampToValueAtTime(210, now + 0.18);
-                    gain.gain.setValueAtTime(0.16, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(260, now); osc.frequency.linearRampToValueAtTime(210, now + 0.18);
+                    gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
                     osc.start(now); osc.stop(now + 0.2);
                 } else if (type === 'purr') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(440, now);
-                    osc.frequency.exponentialRampToValueAtTime(660, now + 0.12);
-                    osc.frequency.exponentialRampToValueAtTime(550, now + 0.25);
-                    gain.gain.setValueAtTime(0.15, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(440, now); osc.frequency.exponentialRampToValueAtTime(660, now + 0.12); osc.frequency.exponentialRampToValueAtTime(550, now + 0.25);
+                    gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
                     osc.start(now); osc.stop(now + 0.28);
                 }
             } catch (err) {}
@@ -632,19 +590,16 @@
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'ja-JP';
-                utterance.rate = rate;
-                utterance.pitch = 1.15;
+                utterance.lang = 'ja-JP'; utterance.rate = rate; utterance.pitch = 1.15;
                 window.speechSynthesis.speak(utterance);
             }
         }
 
         function applyMoodVisuals() {
-            const faces = ['happy', 'excited', 'curious', 'sleepy', 'hungry'];
-            faces.forEach(m => document.getElementById(`mascot-face-${m}`).classList.add('hidden'));
-            const activeFace = document.getElementById(`mascot-face-${state.mood}`) || document.getElementById('mascot-face-happy');
-            activeFace.classList.remove('hidden');
-
+            ['happy', 'excited', 'curious', 'sleepy', 'hungry'].forEach(m =>
+                document.getElementById(`mascot-face-${m}`).classList.add('hidden')
+            );
+            (document.getElementById(`mascot-face-${state.mood}`) || document.getElementById('mascot-face-happy')).classList.remove('hidden');
             document.getElementById('mascot-zzz').classList.toggle('hidden', state.mood !== 'sleepy');
             document.getElementById('mood-badge').textContent = (MOOD_META[state.mood] || MOOD_META.happy).label;
             document.getElementById('hunger-val').textContent = `${state.hunger}%`;
@@ -663,7 +618,6 @@
             state.customSpeechActive = isCustom;
             applyMoodVisuals();
             saveProgress();
-
             if (speechText) {
                 const speechEl = document.getElementById('mascot-speech');
                 speechEl.innerHTML = speechText;
@@ -674,8 +628,7 @@
         }
 
         function petMascot() {
-            playTone('purr');
-            triggerJump();
+            playTone('purr'); triggerJump();
             state.energy = Math.min(100, state.energy + 6);
             const nextMood = state.hunger < 25 ? 'hungry' : 'excited';
             const cutePhrases = [
@@ -687,22 +640,78 @@
         }
 
         function feedMochi() {
-            playTone('chime');
-            triggerJump();
+            playTone('chime'); triggerJump();
             state.hunger = Math.min(100, state.hunger + 25);
             state.energy = Math.min(100, state.energy + 8);
             setMascotMood('excited', 'أويشي!! 🍡 حلوى الدانغو لذيذة جداً، شبع موتشي وأصبح جاهزاً! 😋');
         }
 
         function playWithMochi() {
-            playTone('pop');
-            triggerJump();
+            playTone('pop'); triggerJump();
             state.energy = Math.max(5, state.energy - 12);
             state.hunger = Math.max(5, state.hunger - 10);
             const nextMood = state.energy < 28 ? 'sleepy' : 'curious';
             setMascotMood(nextMood, nextMood === 'sleepy'
                 ? 'لعبنا كثيراً! سآخذ غفوة قصيرة ثم نعود لليابانية 💤'
                 : 'مطاردة الكرة ممتعة! هل لاحظت كيف تتغير تعابيري؟ 🎾');
+        }
+
+        function renderMochiChat() {
+            const log = document.getElementById('mochi-chat-log');
+            if (!log || !state.chatHistory.length) return;
+            log.innerHTML = state.chatHistory.map(m => `
+                <div class="${m.role === 'user' ? 'text-left text-indigo-800 bg-indigo-50' : 'text-right text-slate-800 bg-pink-50'} px-2.5 py-1.5 rounded-xl font-bold whitespace-pre-line">
+                    <span class="text-[11px] opacity-60">${m.role === 'user' ? 'أنت' : 'موتشي'}: </span>
+                    <span>${m.text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+                </div>
+            `).join('');
+            log.scrollTop = log.scrollHeight;
+        }
+
+        async function sendMochiChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('mochi-chat-input');
+            const btn = document.getElementById('mochi-chat-btn');
+            const message = input.value.trim();
+            if (!message) return;
+
+            input.value = '';
+            btn.disabled = true;
+            state.chatHistory.push({ role: 'user', text: message });
+            renderMochiChat();
+            setMascotMood('curious', 'موتشي يفكّر في رد لطيف... 🐾');
+
+            try {
+                const knownWords = CATEGORIES.flatMap(c => c.sentences)
+                    .filter(s => state.masteredIds.includes(s.id))
+                    .map(s => s.jp);
+
+                const res = await fetch('/api/mochi', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message,
+                        history: state.chatHistory.slice(-6),
+                        knownWords,
+                        mood: state.mood
+                    })
+                });
+
+                const data = await res.json();
+                const reply = res.ok && data.reply ? data.reply : (data.error || 'حدث خلل بسيط في الاتصال.');
+
+                state.chatHistory.push({ role: 'model', text: reply });
+                state.chatHistory = state.chatHistory.slice(-6);
+                localStorage.setItem('mochi_chat_short', JSON.stringify(state.chatHistory));
+
+                renderMochiChat();
+                setMascotMood('happy', reply);
+                playTone('pop');
+            } catch (err) {
+                setMascotMood('sleepy', 'تعذر الوصول إلى /api/mochi الآن.');
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         function spawnSakuraBurst() {
@@ -733,109 +742,62 @@
             }, 2400);
         }
 
-        function getCurrentSentence() {
-            return CATEGORIES[state.currentCatIndex].sentences[state.currentSentenceIndex];
-        }
-
-        function toggleSetting(key) {
-            state[key] = !state[key];
-            playTone('pop');
-            updateHeaderUI();
-            renderStage();
-        }
+        function getCurrentSentence() { return CATEGORIES[state.currentCatIndex].sentences[state.currentSentenceIndex]; }
+        function toggleSetting(key) { state[key] = !state[key]; playTone('pop'); updateHeaderUI(); renderStage(); }
 
         function updateHeaderUI() {
             document.getElementById('xp-count').textContent = state.xp;
             document.getElementById('mastered-badge').textContent = state.masteredIds.length;
-
             const romajiBtn = document.getElementById('toggle-romaji');
             romajiBtn.className = state.showRomaji
                 ? 'px-2.5 py-1.5 rounded-xl text-xs font-bold border-2 transition-all flex items-center gap-1 bg-indigo-50 border-indigo-300 text-indigo-700'
                 : 'px-2.5 py-1.5 rounded-xl text-xs font-bold border-2 transition-all flex items-center gap-1 bg-slate-100 border-slate-200 text-slate-400';
-
             document.getElementById('toggle-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
             applyMoodVisuals();
         }
 
         function renderCategoryTabs() {
-            const container = document.getElementById('category-tabs');
-            container.innerHTML = CATEGORIES.map((cat, idx) => {
+            document.getElementById('category-tabs').innerHTML = CATEGORIES.map((cat, idx) => {
                 const isActive = idx === state.currentCatIndex;
                 const completedInCat = cat.sentences.filter(s => state.masteredIds.includes(s.id)).length;
                 return `
                     <button onclick="selectCategory(${idx})"
                         class="kawaii-btn shrink-0 px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-2 border-2 transition-all ${
-                            isActive 
-                            ? 'bg-pink-500 border-pink-600 text-white shadow-md' 
-                            : 'bg-white border-pink-100 text-slate-700 hover:bg-pink-50'
+                            isActive ? 'bg-pink-500 border-pink-600 text-white shadow-md' : 'bg-white border-pink-100 text-slate-700 hover:bg-pink-50'
                         }">
                         <span class="text-base sm:text-lg">${cat.icon}</span>
                         <span>${cat.title}</span>
-                        <span class="text-[11px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-pink-100 text-pink-600'}">
-                            ${completedInCat}/${cat.sentences.length}
-                        </span>
-                    </button>
-                `;
+                        <span class="text-[11px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-pink-100 text-pink-600'}">${completedInCat}/${cat.sentences.length}</span>
+                    </button>`;
             }).join('');
         }
 
         function renderSentenceDots() {
             const cat = CATEGORIES[state.currentCatIndex];
-            const container = document.getElementById('sentence-dots');
-            container.innerHTML = cat.sentences.map((s, idx) => {
+            document.getElementById('sentence-dots').innerHTML = cat.sentences.map((s, idx) => {
                 const isCurrent = idx === state.currentSentenceIndex;
                 const isMastered = state.masteredIds.includes(s.id);
-                return `
-                    <button onclick="selectSentence(${idx})" title="الجملة ${idx + 1}"
-                        class="h-3.5 rounded-full transition-all flex items-center justify-center ${
-                            isCurrent ? 'w-8 bg-pink-500' : isMastered ? 'w-3.5 bg-emerald-400' : 'w-3.5 bg-slate-200 hover:bg-pink-200'
-                        }">
-                    </button>
-                `;
+                return `<button onclick="selectSentence(${idx})" title="الجملة ${idx + 1}" class="h-3.5 rounded-full transition-all flex items-center justify-center ${isCurrent ? 'w-8 bg-pink-500' : isMastered ? 'w-3.5 bg-emerald-400' : 'w-3.5 bg-slate-200 hover:bg-pink-200'}"></button>`;
             }).join('');
         }
 
-        function selectCategory(idx) {
-            playTone('pop');
-            state.currentCatIndex = idx;
-            state.currentSentenceIndex = 0;
-            resetSentenceInteraction();
-            renderAll();
-        }
-
-        function selectSentence(idx) {
-            playTone('pop');
-            state.currentSentenceIndex = idx;
-            resetSentenceInteraction();
-            renderAll();
-        }
-
+        function selectCategory(idx) { playTone('pop'); state.currentCatIndex = idx; state.currentSentenceIndex = 0; resetSentenceInteraction(); renderAll(); }
+        function selectSentence(idx) { playTone('pop'); state.currentSentenceIndex = idx; resetSentenceInteraction(); renderAll(); }
         function prevSentence() {
-            const cat = CATEGORIES[state.currentCatIndex];
             if (state.currentSentenceIndex > 0) selectSentence(state.currentSentenceIndex - 1);
-            else if (state.currentCatIndex > 0) {
-                state.currentCatIndex--;
-                state.currentSentenceIndex = CATEGORIES[state.currentCatIndex].sentences.length - 1;
-                resetSentenceInteraction();
-                renderAll();
-            }
+            else if (state.currentCatIndex > 0) { state.currentCatIndex--; state.currentSentenceIndex = CATEGORIES[state.currentCatIndex].sentences.length - 1; resetSentenceInteraction(); renderAll(); }
         }
-
         function nextSentence() {
             const cat = CATEGORIES[state.currentCatIndex];
             if (state.currentSentenceIndex < cat.sentences.length - 1) selectSentence(state.currentSentenceIndex + 1);
             else if (state.currentCatIndex < CATEGORIES.length - 1) selectCategory(state.currentCatIndex + 1);
             else selectCategory(0);
         }
-
         function resetSentenceInteraction() {
             const sentence = getCurrentSentence();
-            state.currentStep = 1;
-            state.selectedWordIndex = null;
-            state.builtWords = [];
+            state.currentStep = 1; state.selectedWordIndex = null; state.builtWords = [];
             state.availableTiles = sentence.words.map((w, i) => ({ ...w, uid: i })).sort(() => Math.random() - 0.5);
-            state.roleplayAnswered = false;
-            state.roleplayCorrect = false;
+            state.roleplayAnswered = false; state.roleplayCorrect = false;
         }
 
         function renderStage() {
@@ -848,283 +810,102 @@
             if (state.currentStep === 1) {
                 stepIndicator.textContent = 'الخطوة 1 من 3: استكشف الجملة باللمس 👆';
                 stepIndicator.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-pink-100 text-pink-600';
-
                 if (state.selectedWordIndex === null && !state.customSpeechActive) {
                     const meta = MOOD_META[state.mood] || MOOD_META.happy;
                     document.getElementById('mascot-speech').innerHTML = `${meta.welcome} <b>اضغط على أي كلمة يابانية</b> بالأسفل.`;
                 }
-
                 const wordsHtml = sentence.words.map((w, idx) => {
                     const isSelected = state.selectedWordIndex === idx;
-                    return `
-                        <button onclick="inspectWord(${idx})"
-                            class="kawaii-btn px-4 py-3 rounded-2xl border-2 transition-all flex flex-col items-center gap-1 ${
-                                isSelected ? 'bg-pink-500 border-pink-600 text-white scale-105' : 'bg-white border-pink-200 hover:border-pink-400 text-slate-800'
-                            }">
-                            <span class="jp-font text-2xl sm:text-3xl font-extrabold tracking-wide">${w.jp}</span>
-                            ${state.showRomaji ? `<span class="text-xs font-bold ${isSelected ? 'text-pink-100' : 'text-indigo-500'}">${w.romaji}</span>` : ''}
-                        </button>
-                    `;
+                    return `<button onclick="inspectWord(${idx})" class="kawaii-btn px-4 py-3 rounded-2xl border-2 transition-all flex flex-col items-center gap-1 ${isSelected ? 'bg-pink-500 border-pink-600 text-white scale-105' : 'bg-white border-pink-200 hover:border-pink-400 text-slate-800'}"><span class="jp-font text-2xl sm:text-3xl font-extrabold tracking-wide">${w.jp}</span>${state.showRomaji ? `<span class="text-xs font-bold ${isSelected ? 'text-pink-100' : 'text-indigo-500'}">${w.romaji}</span>` : ''}</button>`;
                 }).join('');
-
                 const selectedWord = state.selectedWordIndex !== null ? sentence.words[state.selectedWordIndex] : null;
-
-                stageContainer.innerHTML = `
-                    <div class="flex flex-col items-center text-center gap-4 animate-pop">
-                        ${isMastered ? `<span class="bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-black px-3 py-1 rounded-full">🏅 تم إتقان هذه الجملة</span>` : ''}
-                        <div class="flex items-center gap-2.5">
-                            <button onclick="speakJapanese('${sentence.jp}', 0.95)" class="kawaii-btn sakura-btn text-white font-extrabold px-4 py-2 rounded-2xl text-sm flex items-center gap-2">
-                                <span>🔊</span><span>اسمع الجملة</span>
-                            </button>
-                            <button onclick="speakJapanese('${sentence.jp}', 0.6)" class="kawaii-btn bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 text-teal-700 font-extrabold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5">
-                                <span>🐢</span><span>بطيء</span>
-                            </button>
-                        </div>
-                        <div dir="ltr" class="flex flex-wrap items-center justify-center gap-2.5 my-2">${wordsHtml}</div>
-                        <div class="w-full max-w-lg bg-slate-50 rounded-2xl p-4 border-2 border-slate-200/80 transition-all">
-                            ${selectedWord ? `
-                                <div class="animate-pop">
-                                    <div class="flex items-center justify-center gap-2 mb-1">
-                                        <span class="jp-font text-xl font-black text-pink-600">${selectedWord.jp}</span>
-                                        <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-bold">${selectedWord.role}</span>
-                                    </div>
-                                    <p class="text-base sm:text-lg font-extrabold text-slate-800">${selectedWord.ar}</p>
-                                </div>
-                            ` : `
-                                <p class="text-xs font-bold text-slate-400 mb-1">المعنى الكامل للجملة:</p>
-                                <p class="text-lg sm:text-xl font-black text-slate-800 mb-1">${sentence.ar}</p>
-                                <p class="text-xs font-semibold text-slate-500">💡 ${sentence.contextNote}</p>
-                            `}
-                        </div>
-                    </div>
-                `;
-
-                actionArea.innerHTML = `
-                    <button onclick="goToStep(2)" class="kawaii-btn sakura-btn text-white font-black px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2">
-                        <span>التالي: ركّب الجملة</span><span>🧩</span>
-                    </button>
-                `;
+                stageContainer.innerHTML = `<div class="flex flex-col items-center text-center gap-4 animate-pop">${isMastered ? `<span class="bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-black px-3 py-1 rounded-full">🏅 تم إتقان هذه الجملة</span>` : ''}<div class="flex items-center gap-2.5"><button onclick="speakJapanese('${sentence.jp}', 0.95)" class="kawaii-btn sakura-btn text-white font-extrabold px-4 py-2 rounded-2xl text-sm flex items-center gap-2"><span>🔊</span><span>اسمع الجملة</span></button><button onclick="speakJapanese('${sentence.jp}', 0.6)" class="kawaii-btn bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 text-teal-700 font-extrabold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5"><span>🐢</span><span>بطيء</span></button></div><div dir="ltr" class="flex flex-wrap items-center justify-center gap-2.5 my-2">${wordsHtml}</div><div class="w-full max-w-lg bg-slate-50 rounded-2xl p-4 border-2 border-slate-200/80 transition-all">${selectedWord ? `<div class="animate-pop"><div class="flex items-center justify-center gap-2 mb-1"><span class="jp-font text-xl font-black text-pink-600">${selectedWord.jp}</span><span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-bold">${selectedWord.role}</span></div><p class="text-base sm:text-lg font-extrabold text-slate-800">${selectedWord.ar}</p></div>` : `<p class="text-xs font-bold text-slate-400 mb-1">المعنى الكامل للجملة:</p><p class="text-lg sm:text-xl font-black text-slate-800 mb-1">${sentence.ar}</p><p class="text-xs font-semibold text-slate-500">💡 ${sentence.contextNote}</p>`}</div></div>`;
+                actionArea.innerHTML = `<button onclick="goToStep(2)" class="kawaii-btn sakura-btn text-white font-black px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2"><span>التالي: ركّب الجملة</span><span>🧩</span></button>`;
             } else if (state.currentStep === 2) {
                 stepIndicator.textContent = 'الخطوة 2 من 3: ركّب الجملة بالترتيب 🧩';
                 stepIndicator.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700';
-
                 const isComplete = state.builtWords.length === sentence.words.length;
                 const isCorrectOrder = isComplete && state.builtWords.every((w, i) => w.jp === sentence.words[i].jp);
-
-                const builtHtml = state.builtWords.length > 0 
-                    ? state.builtWords.map((w, idx) => `
-                        <button onclick="removeBuiltWord(${idx})" class="kawaii-btn bg-indigo-500 text-white px-3.5 py-2 rounded-xl font-bold flex flex-col items-center animate-pop">
-                            <span class="jp-font text-lg sm:text-xl">${w.jp}</span>
-                            ${state.showRomaji ? `<span class="text-[10px] text-indigo-100">${w.romaji}</span>` : ''}
-                        </button>
-                    `).join('')
-                    : `<span class="text-slate-400 text-sm font-bold">اضغط على البطاقات بالأسفل لترتيب الجملة هنا...</span>`;
-
-                const availableHtml = state.availableTiles.map((tile, idx) => `
-                    <button onclick="pickTile(${idx})" class="kawaii-btn bg-white hover:bg-amber-50 border-2 border-amber-300 text-slate-800 px-4 py-2.5 rounded-2xl font-bold flex flex-col items-center">
-                        <span class="jp-font text-xl sm:text-2xl">${tile.jp}</span>
-                        ${state.showRomaji ? `<span class="text-xs text-slate-500">${tile.romaji}</span>` : ''}
-                    </button>
-                `).join('');
-
-                stageContainer.innerHTML = `
-                    <div class="flex flex-col items-center text-center gap-4 animate-pop">
-                        <div class="bg-amber-50 border-2 border-amber-200 px-4 py-2 rounded-2xl">
-                            <p class="text-xs font-bold text-amber-700">المطلوب تكوينه باليابانية:</p>
-                            <p class="text-base sm:text-lg font-black text-slate-800">${sentence.ar}</p>
-                        </div>
-                        <div dir="ltr" class="w-full min-h-[76px] p-3 rounded-2xl border-2 border-dashed ${
-                            isComplete ? (isCorrectOrder ? 'border-emerald-400 bg-emerald-50/70' : 'border-rose-400 bg-rose-50/70') : 'border-indigo-300 bg-indigo-50/40'
-                        } flex flex-wrap items-center justify-center gap-2 transition-all">${builtHtml}</div>
-                        <div dir="ltr" class="flex flex-wrap items-center justify-center gap-2.5 mt-1">${availableHtml}</div>
-                        ${isComplete && !isCorrectOrder ? `<div class="flex items-center gap-2 text-rose-600 font-bold text-sm animate-wiggle"><span>الترتيب يحتاج تعديلاً بسيطاً! اضغط على الكلمات لإعادتها.</span></div>` : ''}
-                    </div>
-                `;
-
-                actionArea.innerHTML = `
-                    <button onclick="goToStep(1)" class="kawaii-btn bg-slate-100 text-slate-600 font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm">🔙 مراجعة</button>
-                    <button onclick="goToStep(3)" ${!isCorrectOrder ? 'disabled' : ''} class="kawaii-btn ${isCorrectOrder ? 'sakura-btn text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'} font-black px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2">
-                        <span>التالي: تفاعل في الموقف!</span><span>🎭</span>
-                    </button>
-                `;
+                const builtHtml = state.builtWords.length > 0 ? state.builtWords.map((w, idx) => `<button onclick="removeBuiltWord(${idx})" class="kawaii-btn bg-indigo-500 text-white px-3.5 py-2 rounded-xl font-bold flex flex-col items-center animate-pop"><span class="jp-font text-lg sm:text-xl">${w.jp}</span>${state.showRomaji ? `<span class="text-[10px] text-indigo-100">${w.romaji}</span>` : ''}</button>`).join('') : `<span class="text-slate-400 text-sm font-bold">اضغط على البطاقات بالأسفل لترتيب الجملة هنا...</span>`;
+                const availableHtml = state.availableTiles.map((tile, idx) => `<button onclick="pickTile(${idx})" class="kawaii-btn bg-white hover:bg-amber-50 border-2 border-amber-300 text-slate-800 px-4 py-2.5 rounded-2xl font-bold flex flex-col items-center"><span class="jp-font text-xl sm:text-2xl">${tile.jp}</span>${state.showRomaji ? `<span class="text-xs text-slate-500">${tile.romaji}</span>` : ''}</button>`).join('');
+                stageContainer.innerHTML = `<div class="flex flex-col items-center text-center gap-4 animate-pop"><div class="bg-amber-50 border-2 border-amber-200 px-4 py-2 rounded-2xl"><p class="text-xs font-bold text-amber-700">المطلوب تكوينه باليابانية:</p><p class="text-base sm:text-lg font-black text-slate-800">${sentence.ar}</p></div><div dir="ltr" class="w-full min-h-[76px] p-3 rounded-2xl border-2 border-dashed ${isComplete ? (isCorrectOrder ? 'border-emerald-400 bg-emerald-50/70' : 'border-rose-400 bg-rose-50/70') : 'border-indigo-300 bg-indigo-50/40'} flex flex-wrap items-center justify-center gap-2 transition-all">${builtHtml}</div><div dir="ltr" class="flex flex-wrap items-center justify-center gap-2.5 mt-1">${availableHtml}</div>${isComplete && !isCorrectOrder ? `<div class="flex items-center gap-2 text-rose-600 font-bold text-sm animate-wiggle"><span>الترتيب يحتاج تعديلاً بسيطاً! اضغط على الكلمات لإعادتها.</span></div>` : ''}</div>`;
+                actionArea.innerHTML = `<button onclick="goToStep(1)" class="kawaii-btn bg-slate-100 text-slate-600 font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm">🔙 مراجعة</button><button onclick="goToStep(3)" ${!isCorrectOrder ? 'disabled' : ''} class="kawaii-btn ${isCorrectOrder ? 'sakura-btn text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'} font-black px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2"><span>التالي: تفاعل في الموقف!</span><span>🎭</span></button>`;
             } else if (state.currentStep === 3) {
                 stepIndicator.textContent = 'الخطوة 3 من 3: استخدم الجملة في موقف حي! 🎭';
                 stepIndicator.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
-
                 const rp = sentence.roleplay;
                 const optionsHtml = rp.options.map((opt, idx) => {
                     let btnClass = 'bg-white hover:bg-pink-50 border-2 border-pink-200 text-slate-800';
                     if (state.roleplayAnswered && opt.correct) btnClass = 'bg-emerald-500 border-emerald-600 text-white scale-[1.02]';
-                    return `
-                        <button onclick="answerRoleplay(${idx})" class="kawaii-btn w-full text-right p-3.5 rounded-2xl transition-all flex items-center justify-between gap-3 ${btnClass}">
-                            <div>
-                                <p dir="ltr" class="jp-font text-lg sm:text-xl font-extrabold text-right">${opt.textJp}</p>
-                                ${state.showRomaji ? `<p class="text-xs font-bold opacity-80 mt-0.5">${opt.textAr}</p>` : ''}
-                            </div>
-                            <span class="text-xl">${state.roleplayAnswered && opt.correct ? '✅' : '💬'}</span>
-                        </button>
-                    `;
+                    return `<button onclick="answerRoleplay(${idx})" class="kawaii-btn w-full text-right p-3.5 rounded-2xl transition-all flex items-center justify-between gap-3 ${btnClass}"><div><p dir="ltr" class="jp-font text-lg sm:text-xl font-extrabold text-right">${opt.textJp}</p>${state.showRomaji ? `<p class="text-xs font-bold opacity-80 mt-0.5">${opt.textAr}</p>` : ''}</div><span class="text-xl">${state.roleplayAnswered && opt.correct ? '✅' : '💬'}</span></button>`;
                 }).join('');
-
-                stageContainer.innerHTML = `
-                    <div class="flex flex-col gap-3.5 animate-pop">
-                        <div class="bg-indigo-50/80 border-2 border-indigo-100 p-3.5 rounded-2xl text-xs sm:text-sm font-bold text-indigo-900 leading-relaxed">${rp.situation}</div>
-                        <div class="flex items-start gap-2.5 bg-slate-100 p-3.5 rounded-2xl rounded-tr-none border border-slate-200">
-                            <button onclick="speakJapanese('${rp.npcLineJp}', 0.95)" class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 text-base hover:scale-110 transition-transform">🔊</button>
-                            <div>
-                                <p class="jp-font text-base sm:text-lg font-extrabold text-slate-800">${rp.npcLineJp}</p>
-                                <p class="text-xs font-bold text-slate-500 mt-0.5">${rp.npcLineAr}</p>
-                            </div>
-                        </div>
-                        <div class="space-y-2.5 mt-1">${optionsHtml}</div>
-                    </div>
-                `;
-
-                actionArea.innerHTML = `
-                    <button onclick="goToStep(2)" class="kawaii-btn bg-slate-100 text-slate-600 font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm">🔙 السابق</button>
-                    ${state.roleplayCorrect ? `<button onclick="nextSentence()" class="kawaii-btn matcha-btn text-white font-black px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2 animate-pop"><span>الجملة التالية</span><span>🚀</span></button>` : ''}
-                `;
+                stageContainer.innerHTML = `<div class="flex flex-col gap-3.5 animate-pop"><div class="bg-indigo-50/80 border-2 border-indigo-100 p-3.5 rounded-2xl text-xs sm:text-sm font-bold text-indigo-900 leading-relaxed">${rp.situation}</div><div class="flex items-start gap-2.5 bg-slate-100 p-3.5 rounded-2xl rounded-tr-none border border-slate-200"><button onclick="speakJapanese('${rp.npcLineJp}', 0.95)" class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 text-base hover:scale-110 transition-transform">🔊</button><div><p class="jp-font text-base sm:text-lg font-extrabold text-slate-800">${rp.npcLineJp}</p><p class="text-xs font-bold text-slate-500 mt-0.5">${rp.npcLineAr}</p></div></div><div class="space-y-2.5 mt-1">${optionsHtml}</div></div>`;
+                actionArea.innerHTML = `<button onclick="goToStep(2)" class="kawaii-btn bg-slate-100 text-slate-600 font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm">🔙 السابق</button>${state.roleplayCorrect ? `<button onclick="nextSentence()" class="kawaii-btn matcha-btn text-white font-black px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2 animate-pop"><span>الجملة التالية</span><span>🚀</span></button>` : ''}`;
             }
         }
 
         function inspectWord(idx) {
             const word = getCurrentSentence().words[idx];
-            state.selectedWordIndex = idx;
-            speakJapanese(word.jp, 0.9);
+            state.selectedWordIndex = idx; speakJapanese(word.jp, 0.9);
             setMascotMood('curious', `الكلمة <b class="jp-font text-pink-600">${word.jp}</b> تعني: <b>"${word.ar}"</b>! ✨`);
             renderStage();
         }
-
         function goToStep(step) {
-            playTone('pop');
-            state.currentStep = step;
+            playTone('pop'); state.currentStep = step;
             if (step === 2) {
-                const sentence = getCurrentSentence();
-                state.builtWords = [];
+                const sentence = getCurrentSentence(); state.builtWords = [];
                 state.availableTiles = sentence.words.map((w, i) => ({ ...w, uid: i })).sort(() => Math.random() - 0.5);
                 setMascotMood('curious', 'هل يمكنك إعادة تركيب الجملة بالترتيب الصحيح؟ أنا واثق بك! 🧩');
-            } else if (step === 3) {
-                setMascotMood('happy', 'الآن حان وقت التطبيق الحقيقي! اختر الرد المناسب للموقف! 🎭');
-            }
+            } else if (step === 3) setMascotMood('happy', 'الآن حان وقت التطبيق الحقيقي! اختر الرد المناسب للموقف! 🎭');
             renderStage();
         }
-
         function pickTile(tileIdx) {
             playTone('pop');
-            const tile = state.availableTiles.splice(tileIdx, 1)[0];
-            state.builtWords.push(tile);
-            speakJapanese(tile.jp, 1.0);
-
+            const tile = state.availableTiles.splice(tileIdx, 1)[0]; state.builtWords.push(tile); speakJapanese(tile.jp, 1.0);
             const sentence = getCurrentSentence();
             if (state.builtWords.length === sentence.words.length) {
                 const isCorrect = state.builtWords.every((w, i) => w.jp === sentence.words[i].jp);
-                if (isCorrect) {
-                    playTone('chime');
-                    triggerJump();
-                    speakJapanese(sentence.jp, 0.95);
-                    setMascotMood('excited', 'مذهل!! ركّبت الجملة بدقة متناهية! 🎉');
-                } else {
-                    playTone('boop');
-                    setMascotMood('curious', 'أوشكت! اضغط على الكلمات بالأعلى لتعديل ترتيبها. 🐾');
-                }
+                if (isCorrect) { playTone('chime'); triggerJump(); speakJapanese(sentence.jp, 0.95); setMascotMood('excited', 'مذهل!! ركّبت الجملة بدقة متناهية! 🎉'); }
+                else { playTone('boop'); setMascotMood('curious', 'أوشكت! اضغط على الكلمات بالأعلى لتعديل ترتيبها. 🐾'); }
             }
             renderStage();
         }
-
-        function removeBuiltWord(builtIdx) {
-            playTone('pop');
-            const word = state.builtWords.splice(builtIdx, 1)[0];
-            state.availableTiles.push(word);
-            renderStage();
-        }
-
+        function removeBuiltWord(builtIdx) { playTone('pop'); state.availableTiles.push(state.builtWords.splice(builtIdx, 1)[0]); renderStage(); }
         function answerRoleplay(optIdx) {
-            const sentence = getCurrentSentence();
-            const option = sentence.roleplay.options[optIdx];
-
+            const sentence = getCurrentSentence(); const option = sentence.roleplay.options[optIdx];
             if (option.correct) {
-                playTone('chime');
-                triggerJump();
-                speakJapanese(option.textJp, 0.95);
-                state.roleplayAnswered = true;
-                state.roleplayCorrect = true;
-
-                const isFirstMastery = !state.masteredIds.includes(sentence.id);
-                if (isFirstMastery) {
-                    state.masteredIds.push(sentence.id);
-                    state.xp += 25;
-                    spawnSakuraBurst();
+                playTone('chime'); triggerJump(); speakJapanese(option.textJp, 0.95);
+                state.roleplayAnswered = true; state.roleplayCorrect = true;
+                if (!state.masteredIds.includes(sentence.id)) {
+                    state.masteredIds.push(sentence.id); state.xp += 25; spawnSakuraBurst();
                     setMascotMood('excited', `${option.feedback} <br><span class="text-pink-600">+25 بتلة ساكورا وحصلت على ختم الإتقان! 🌸🏅</span>`);
                 } else {
                     state.xp += 5;
                     setMascotMood('excited', `${option.feedback} <br><span class="text-emerald-600">مراجعة رائعة! (+5 🌸)</span>`);
                 }
-                saveProgress();
-                updateHeaderUI();
-                renderCategoryTabs();
-                renderSentenceDots();
-                renderStage();
+                saveProgress(); updateHeaderUI(); renderCategoryTabs(); renderSentenceDots(); renderStage();
             } else {
-                playTone('boop');
-                setMascotMood('curious', option.feedback);
+                playTone('boop'); setMascotMood('curious', option.feedback);
                 const wrapper = document.getElementById('mascot-wrapper');
                 wrapper.classList.add('animate-wiggle');
                 setTimeout(() => wrapper.classList.remove('animate-wiggle'), 500);
             }
         }
-
         function openNotebook() {
             playTone('pop');
             const modal = document.getElementById('notebook-modal');
             const list = document.getElementById('notebook-list');
             const masteredList = CATEGORIES.flatMap(c => c.sentences).filter(s => state.masteredIds.includes(s.id));
-
-            list.innerHTML = masteredList.length === 0 ? `
-                <div class="text-center py-10">
-                    <div class="text-5xl mb-3">🌱</div>
-                    <p class="font-extrabold text-slate-700 text-base">دفترك لا يزال ينتظر أول جملة متقنة!</p>
-                    <p class="text-xs font-bold text-slate-400 mt-1">أكمل الخطوات الثلاث لأي جملة لتحصل على ختمها الذهبي هنا.</p>
-                </div>
-            ` : masteredList.map(s => `
-                <div class="bg-amber-50/60 border-2 border-amber-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-                    <div>
-                        <div class="flex items-center gap-2"><span class="text-base">🏅</span><p class="jp-font text-lg font-extrabold text-slate-800">${s.jp}</p></div>
-                        <p class="text-xs font-bold text-indigo-600 mt-0.5">${s.romaji}</p>
-                        <p class="text-sm font-bold text-slate-700 mt-1">${s.ar}</p>
-                    </div>
-                    <button onclick="speakJapanese('${s.jp}', 0.9)" class="kawaii-btn bg-white hover:bg-pink-50 border-2 border-pink-200 w-11 h-11 rounded-2xl flex items-center justify-center text-lg shrink-0">🔊</button>
-                </div>
-            `).join('');
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            list.innerHTML = masteredList.length === 0
+                ? `<div class="text-center py-10"><div class="text-5xl mb-3">🌱</div><p class="font-extrabold text-slate-700 text-base">دفترك لا يزال ينتظر أول جملة متقنة!</p><p class="text-xs font-bold text-slate-400 mt-1">أكمل الخطوات الثلاث لأي جملة لتحصل على ختمها الذهبي هنا.</p></div>`
+                : masteredList.map(s => `<div class="bg-amber-50/60 border-2 border-amber-200 rounded-2xl p-3.5 flex items-center justify-between gap-3"><div><div class="flex items-center gap-2"><span class="text-base">🏅</span><p class="jp-font text-lg font-extrabold text-slate-800">${s.jp}</p></div><p class="text-xs font-bold text-indigo-600 mt-0.5">${s.romaji}</p><p class="text-sm font-bold text-slate-700 mt-1">${s.ar}</p></div><button onclick="speakJapanese('${s.jp}', 0.9)" class="kawaii-btn bg-white hover:bg-pink-50 border-2 border-pink-200 w-11 h-11 rounded-2xl flex items-center justify-center text-lg shrink-0">🔊</button></div>`).join('');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
         }
+        function closeNotebook() { playTone('pop'); const modal = document.getElementById('notebook-modal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        document.getElementById('notebook-modal').addEventListener('click', function(e) { if (e.target === this) closeNotebook(); });
 
-        function closeNotebook() {
-            playTone('pop');
-            const modal = document.getElementById('notebook-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        document.getElementById('notebook-modal').addEventListener('click', function(e) {
-            if (e.target === this) closeNotebook();
-        });
-
-        function renderAll() {
-            updateHeaderUI();
-            renderCategoryTabs();
-            renderSentenceDots();
-            renderStage();
-        }
-
-        window.onload = function() {
-            resetSentenceInteraction();
-            state.customSpeechActive = false;
-            renderAll();
-            saveProgress();
-            createAmbientPetals();
-        };
+        function renderAll() { updateHeaderUI(); renderCategoryTabs(); renderSentenceDots(); renderStage(); renderMochiChat(); }
+        window.onload = function() { resetSentenceInteraction(); state.customSpeechActive = false; renderAll(); saveProgress(); createAmbientPetals(); };
     </script>
 </body>
 </html>
