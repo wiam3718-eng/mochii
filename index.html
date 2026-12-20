@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موتشي-تشان | تعلّم اليابانية بتفاعل لطيف 🌸</title>
+    <!-- استيراد Tailwind CSS للتصميم المتجاوب والعصري -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استيراد خطوط عربية ويابانية ظريفة وواضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات الخطوط والألوان الأساسية لطابع كاواي ياباني ناعم */
+        :root {
+            --sakura-light: #FFF5F7;
+            --sakura-pink: #FFB7C5;
+            --sakura-deep: #FF7597;
+            --matcha-soft: #E8F5E9;
+            --matcha-deep: #4CAF50;
+            --cream-bg: #FFFDF9;
+            --indigo-text: #2D3142;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--cream-bg);
+            background-image: radial-gradient(#FFD6E0 1.2px, transparent 1.2px), radial-gradient(#E2ECE9 1.2px, var(--cream-bg) 1.2px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            color: var(--indigo-text);
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .jp-font {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+        }
+
+        /* تأثيرات حركية لطيفة (Kawaii Animations) */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(2deg); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-6deg); }
+            75% { transform: rotate(6deg); }
+        }
+
+        @keyframes petalFall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0.9; }
+            50% { transform: translateY(50vh) translateX(25px) rotate(180deg); opacity: 0.8; }
+            100% { transform: translateY(105vh) translateX(-15px) rotate(360deg); opacity: 0; }
+        }
+
+        .animate-float {
+            animation: float 3.2s ease-in-out infinite;
+        }
+
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .animate-wiggle {
+            animation: wiggle 0.45s ease-in-out;
+        }
+
+        /* أزرار ثلاثية الأبعاد لطيفة الملمس */
+        .kawaii-btn {
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+        }
+        .kawaii-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.14);
+        }
+        .kawaii-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .sakura-btn {
+            background: linear-gradient(135deg, #FF8FAB 0%, #FB6F92 100%);
+            box-shadow: 0 4px 0 #D94E70;
+        }
+        .sakura-btn:hover:not(:disabled) {
+            box-shadow: 0 6px 0 #D94E70;
+        }
+        .sakura-btn:active:not(:disabled) {
+            box-shadow: 0 1px 0 #D94E70;
+        }
+
+        .matcha-btn {
+            background: linear-gradient(135deg, #6BCB77 0%, #4D96FF 100%);
+            background: linear-gradient(135deg, #52B788 0%, #40916C 100%);
+            box-shadow: 0 4px 0 #2D6A4F;
+        }
+        .matcha-btn:active:not(:disabled) {
+            box-shadow: 0 1px 0 #2D6A4F;
+        }
+
+        /* بتلات الساكورا المتساقطة في الخلفية */
+        .sakura-petal {
+            position: fixed;
+            top: -5%;
+            pointer-events: none;
+            z-index: 0;
+            animation: petalFall linear infinite;
+        }
+
+        /* شريط تمرير ناعم */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F3;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFB3C6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+
+    <!-- حاوية بتلات الساكورا المتساقطة -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-pink-100 shadow-sm">
+        <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+            <!-- الشعار واسم التطبيق -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-400 to-rose-300 flex items-center justify-center text-white text-xl shadow-sm transform -rotate-3">
+                    🌸
+                </div>
+                <div>
+                    <h1 class="font-black text-lg sm:text-xl text-slate-800 leading-tight">موتشي-تشان</h1>
+                    <p class="text-xs text-pink-500 font-bold">تعلّم اليابانية بتفاعل حيّ!</p>
+                </div>
+            </div>
+
+            <!-- أدوات التحكم والنقاط -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- زر إظهار/إخفاء النطق اللاتيني (Romaji) -->
+                <button id="toggle-romaji" onclick="toggleSetting('showRomaji')" title="إظهار أو إخفاء النطق بالحروف اللاتينية"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-bold border-2 transition-all flex items-center gap-1 bg-indigo-50 border-indigo-200 text-indigo-700">
+                    <span>🔤</span>
+                    <span class="hidden sm:inline">النطق</span>
+                </button>
+
+                <!-- زر الصوت -->
+                <button id="toggle-sound" onclick="toggleSetting('soundEnabled')" title="تفعيل أو كتم المؤثرات الصوتية"
+                    class="p-2 rounded-xl text-sm border-2 bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100 transition-all">
+                    🔊
+                </button>
+
+                <!-- عداد بتلات الساكورا (XP) -->
+                <div class="flex items-center gap-1.5 bg-pink-50 border-2 border-pink-200 px-3 py-1.5 rounded-2xl">
+                    <span class="text-base">🌸</span>
+                    <span id="xp-count" class="font-black text-pink-600 text-sm sm:text-base">0</span>
+                </div>
+
+                <!-- زر دفتر الجمل المتقنة -->
+                <button onclick="openNotebook()"
+                    class="kawaii-btn bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-xs sm:text-sm px-3 py-2 rounded-2xl flex items-center gap-1.5 border-b-2 border-amber-600">
+                    <span>📓</span>
+                    <span class="hidden sm:inline">دفتري</span>
+                    <span id="mastered-badge" class="bg-white text-amber-700 px-1.5 py-0.5 rounded-full text-xs font-black">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للتطبيق -->
+    <main class="relative z-10 flex-grow max-w-4xl w-full mx-auto px-3 sm:px-6 py-5 flex flex-col gap-5">
+
+        <!-- شريط اختيار الأقسام / المواقف -->
+        <section aria-label="أقسام التعلم">
+            <div id="category-tabs" class="flex gap-2.5 overflow-x-auto pb-2 pt-1 no-scrollbar">
+                <!-- يتم توليد الأزرار ديناميكياً عبر JS -->
+            </div>
+        </section>
+
+        <!-- بطاقة التفاعل الرئيسية مع الشخصية اللطيفة Mochi-chan -->
+        <section class="bg-white/95 rounded-3xl border-4 border-pink-100 shadow-xl p-4 sm:p-7 relative overflow-hidden">
+            
+            <!-- شريط التقدم للجمل داخل القسم الحالي -->
+            <div class="flex items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-1.5" id="sentence-dots">
+                    <!-- نقاط الجمل في القسم الحالي -->
+                </div>
+                <span id="step-indicator" class="text-xs font-extrabold px-3 py-1 rounded-full bg-pink-100 text-pink-600">
+                    الخطوة 1 من 3: استكشف الجملة
+                </span>
+            </div>
+
+            <!-- قسم الشخصية التفاعلية (Mochi-chan Mascot + فقاعة الكلام) -->
+            <div class="flex items-center gap-3 sm:gap-4 bg-gradient-to-l from-pink-50 via-rose-50/70 to-amber-50/60 p-3.5 rounded-3xl border-2 border-pink-100 mb-6">
+                <!-- رسم SVG متحرك لشخصية موتشي-تشان -->
+                <div id="mascot-wrapper" onclick="petMascot()" title="اضغط لمداعبة موتشي-تشان!"
+                    class="cursor-pointer shrink-0 w-16 h-16 sm:w-20 sm:h-20 relative animate-float select-none">
+                    <svg id="mochi-svg" viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                        <!-- الأذنان -->
+                        <path d="M25 45 L18 15 L48 30 Z" fill="#FFE5EC" stroke="#FF8FAB" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M95 45 L102 15 L72 30 Z" fill="#FFE5EC" stroke="#FF8FAB" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M27 40 L23 22 L42 32 Z" fill="#FFB3C6"/>
+                        <path d="M93 40 L97 22 L78 32 Z" fill="#FFB3C6"/>
+                        <!-- الجسم / الوجه الموتشي الدائري -->
+                        <ellipse cx="60" cy="68" rx="46" ry="40" fill="#FFFFFF" stroke="#FF8FAB" stroke-width="4"/>
+                        <!-- زهرة ساكورا صغيرة فوق الرأس -->
+                        <circle cx="85" cy="30" r="7" fill="#FF7597"/>
+                        <circle cx="85" cy="30" r="2.5" fill="#FFE066"/>
+                        <!-- الخدود الوردية -->
+                        <ellipse cx="34" cy="72" rx="8" ry="5" fill="#FFB3C6" opacity="0.8"/>
+                        <ellipse cx="86" cy="72" rx="8" ry="5" fill="#FFB3C6" opacity="0.8"/>
+                        <!-- تعابير الوجه (تتغير حسب الحالة) -->
+                        <g id="mascot-face-happy">
+                            <path d="M38 62 Q43 55 48 62" fill="none" stroke="#2D3142" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M72 62 Q77 55 82 62" fill="none" stroke="#2D3142" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M53 72 Q60 80 67 72" fill="none" stroke="#2D3142" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+                        <g id="mascot-face-excited" class="hidden">
+                            <circle cx="43" cy="60" r="5" fill="#2D3142"/>
+                            <circle cx="41.5" cy="58.5" r="1.8" fill="#FFFFFF"/>
+                            <circle cx="77" cy="60" r="5" fill="#2D3142"/>
+                            <circle cx="75.5" cy="58.5" r="1.8" fill="#FFFFFF"/>
+                            <path d="M52 71 Q60 85 68 71 Z" fill="#FF7597" stroke="#2D3142" stroke-width="2.5"/>
+                        </g>
+                        <g id="mascot-face-thinking" class="hidden">
+                            <circle cx="43" cy="61" r="4" fill="#2D3142"/>
+                            <path d="M71 61 L82 59" stroke="#2D3142" stroke-width="3.5" stroke-linecap="round"/>
+                            <circle cx="60" cy="75" r="3.5" fill="#2D3142"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- فقاعة كلام موتشي-تشان -->
+                <div class="flex-grow bg-white rounded-2xl p-3 sm:p-4 border-2 border-pink-200 shadow-sm relative">
+                    <p id="mascot-speech" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed">
+                        أهلاً بك! اضغط على أي كلمة يابانية بالأسفل لتكتشف معناها وتسمع صوتها! 🌸
+                    </p>
+                </div>
+            </div>
+
+            <!-- حاوية المراحل التفاعلية للجملة الحالية -->
+            <div id="interactive-stage" class="min-h-[290px] flex flex-col justify-between">
+                <!-- يتم حقن محتوى المرحلة الحالية (1: استكشاف، 2: تركيب، 3: موقف تفاعلي) هنا -->
+            </div>
+
+            <!-- أزرار التنقل السفلية بين المراحل والجمل -->
+            <div class="mt-6 pt-4 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button onclick="prevSentence()" id="btn-prev-sentence"
+                        class="kawaii-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+                        ➡️ الجملة السابقة
+                    </button>
+                    <button onclick="nextSentence()" id="btn-next-sentence"
+                        class="kawaii-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+                        الجملة التالية ⬅️
+                    </button>
+                </div>
+
+                <div id="stage-action-area" class="flex items-center gap-2 mr-auto">
+                    <!-- زر الانتقال للخطوة التالية -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة دفتر الجمل المتقنة (Modal) -->
+    <div id="notebook-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-4 border-amber-300 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl animate-pop overflow-hidden">
+            <div class="bg-amber-100 px-6 py-4 flex items-center justify-between border-b-2 border-amber-200">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">📓</span>
+                    <div>
+                        <h2 class="font-black text-lg text-slate-800">دفتر الجمل المتقنة</h2>
+                        <p class="text-xs font-bold text-amber-800">كل جملة تتقنها تحصل هنا على ختم موتشي الذهبي!</p>
+                    </div>
+                </div>
+                <button onclick="closeNotebook()" class="w-9 h-9 rounded-full bg-white hover:bg-rose-100 text-slate-600 font-black flex items-center justify-center shadow-sm">
+                    ✕
+                </button>
+            </div>
+            
+            <div id="notebook-list" class="p-5 overflow-y-auto space-y-3 flex-grow">
+                <!-- قائمة الجمل المتقنة -->
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل بسيط -->
+    <footer class="relative z-10 text-center py-3 text-xs font-bold text-slate-400">
+        صُنع بحب لتعلّم اليابانية بطريقة تفاعلية ممتعة 🌸 がんばって！
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. قاعدة بيانات الجمل التفاعلية المقسمة حسب المواقف
+        // ==========================================
+        const CATEGORIES = [
+            {
+                id: 'greetings',
+                title: 'التحيات واللطافة',
+                icon: '🌸',
+                sentences: [
+                    {
+                        id: 'g1',
+                        jp: 'おはようございます！',
+                        romaji: 'Ohayō gozaimasu!',
+                        ar: 'صباح الخير! (بأسلوب مهذب ولطيف)',
+                        contextNote: 'تُقال في الصباح للأصدقاء والمعلمين وزملاء العمل.',
+                        words: [
+                            { jp: 'おはよう', romaji: 'Ohayō', ar: 'صباح الخير (ودي)', role: 'تحية الصباح' },
+                            { jp: 'ございます', romaji: 'gozaimasu', ar: 'صيغة الاحترام واللطف', role: 'إضافة تهذيب' }
+                        ],
+                        roleplay: {
+                            situation: '☀️ استيقظت للتو وقابلت موتشي-تشان عند باب المخبز الياباني وهو يبتسم لك بنشاط!',
+                            npcLineJp: 'おはよう！いい天気ですね！',
+                            npcLineAr: 'صباح الخير! الطقس جميل اليوم أليس كذلك؟',
+                            options: [
+                                { textJp: 'おはようございます！', textAr: 'صباح الخير!', correct: true, feedback: 'رائع! تحية صباحية مشرقة ومهذبة جداً! ☀️' },
+                                { textJp: 'おやすみなさい', textAr: 'تصبح على خير', correct: false, feedback: 'أوه! هذه تُقال عند النوم ليلاً، ونحن في الصباح! 😅' },
+                                { textJp: 'さようなら', textAr: 'وداعاً', correct: false, feedback: 'نحن نلتقي للتو، لا تودعني بهذه السرعة! 🐾' }
+                            ]
+                        }
+                    },
+                    {
+                        id: 'g2',
+                        jp: 'ありがとうございます',
+                        romaji: 'Arigatō gozaimasu',
+                        ar: 'شكراً جزيلاً لك',
+                        contextNote: 'أهم عبارة للتعبير عن الامتنان في اليابان.',
+                        words: [
+                            { jp: 'ありがとう', romaji: 'Arigatō', ar: 'شكراً', role: 'كلمة الشكر الأساسية' },
+                            { jp: 'ございます', romaji: 'gozaimasu', ar: 'جزيلاً (للاحترام)', role: 'تعزيز الامتنان' }
+                        ],
+                        roleplay: {
+                            situation: '🍡 أعطاك موتشي-تشان حلوى الدانغو اليابانية اللذيذة كهدية!',
+                            npcLineJp: 'どうぞ！おいしいお団子ですよ。',
+                            npcLineAr: 'تفضل! إنها حلوى دانغو لذيذة.',
+                            options: [
+                                { textJp: 'すみません、わかりません', textAr: 'عذراً، لا أفهم', correct: false, feedback: 'إنها هدية لذيذة، الأفضل أن تشكره أولاً! 🍡' },
+                                { textJp: 'ありがとうございます！', textAr: 'شكراً جزيلاً لك!', correct: true, feedback: 'ممتاز! موتشي-تشان سعيد جداً بلطفك! 💖' },
+                                { textJp: 'いくらですか？', textAr: 'بكم هذا؟', correct: false, feedback: 'إنها هدية مجانية من صديقك! 🎁' }
+                            ]
+                        }
+                    },
+                    {
+                        id: 'g3',
+                        jp: 'はじめまして、よろしくね',
+                        romaji: 'Hajimemashite, yoroshiku ne',
+                        ar: 'تشرفت بمعرفتك، لنكن أصدقاء!',
+                        contextNote: 'تُقال عند التعارف لأول مرة بطريقة دافئة وودودة.',
+                        words: [
+                            { jp: 'はじめまして', romaji: 'Hajimemashite', ar: 'تشرفت بلقائك لأول مرة', role: 'تحية التعارف' },
+                            { jp: 'よろしく', romaji: 'yoroshiku', ar: 'أرجو أن نكون على وفاق', role: 'تمني علاقة طيبة' },
+                            { jp: 'ね', romaji: 'ne', ar: 'أليس كذلك؟ (للتودد)', role: 'أداة توكيد لطيفة' }
+                        ],
+                        roleplay: {
+                            situation: '🤝 تلتقي بصديق ياباني جديد في النادي الثقافي ويريد التعرف عليك!',
+                            npcLineJp: 'こんにちは！ぼくはタロウです。',
+                            npcLineAr: 'مرحباً! أنا تارو.',
+                            options: [
+                                { textJp: 'はじめまして、よろしくね！', textAr: 'تشرفت بمعرفتك، لنكن أصدقاء!', correct: true, feedback: 'يا له من انطباع أول رائع ودافئ! ✨' },
+                                { textJp: 'ごちそうさまでした', textAr: 'شكراً على الطعام', correct: false, feedback: 'لم نأكل شيئاً بعد يا صديقي! 🍜' },
+                                { textJp: 'お元気ですか？', textAr: 'كيف حالك؟', correct: false, feedback: 'قريبة، لكن في اللقاء الأول نبدأ بـ はじめまして!' }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: 'cafe',
+                title: 'في المقهى والمطعم',
+                icon: '🍵',
+                sentences: [
+                    {
+                        id: 'c1',
+                        jp: '抹茶ラテをください',
+                        romaji: 'Matcha rate o kudasai',
+                        ar: 'أعطني ماتشا لاتيه من فضلك',
+                        contextNote: 'استخدم نمط "[الشيء] + をください" لطلب أي شيء في اليابان!',
+                        words: [
+                            { jp: '抹茶ラテ', romaji: 'Matcha rate', ar: 'ماتشا لاتيه (شاي أخضر بالحليب)', role: 'اسم المشروب' },
+                            { jp: 'を', romaji: 'o', ar: 'أداة المفعول به', role: 'تربط الطلب بالفعل' },
+                            { jp: 'ください', romaji: 'kudasai', ar: 'من فضلك أعطني', role: 'صيغة الطلب المهذبة' }
+                        ],
+                        roleplay: {
+                            situation: '🍵 دخلت مقهى لطيفاً في كيوتو وسألك النادل بابتسامة عما تود طلبه!',
+                            npcLineJp: 'いらっしゃいませ！ご注文は何ですか？',
+                            npcLineAr: 'أهلاً وسهلاً! ماذا تحب أن تطلب؟',
+                            options: [
+                                { textJp: '抹茶ラテをください', textAr: 'أعطني ماتشا لاتيه من فضلك', correct: true, feedback: 'طلب مثالي! النادل يحضّر لك كوب الماتشا الأخضر الآن! 🍵' },
+                                { textJp: '駅はどこですか？', textAr: 'أين المحطة؟', correct: false, feedback: 'نحن داخل المقهى الآن وليس في الشارع! 🚉' },
+                                { textJp: 'おやすみなさい', textAr: 'تصبح على خير', correct: false, feedback: 'لا تنم في المقهى قبل أن تشرب الماتشا! 😴' }
+                            ]
+                        }
+                    },
+                    {
+                        id: 'c2',
+                        jp: 'これはとてもおいしいです！',
+                        romaji: 'Kore wa totemo oishii desu!',
+                        ar: 'هذا لذيذ جداً!',
+                        contextNote: 'القول بأن الطعام لذيذ يسعد الطباخ الياباني كثيراً.',
+                        words: [
+                            { jp: 'これは', romaji: 'Kore wa', ar: 'هذا (الموضوع)', role: 'اسم إشارة + أداة الموضوع' },
+                            { jp: 'とても', romaji: 'totemo', ar: 'جداً / للغاية', role: 'ظرف للمبالغة الإيجابية' },
+                            { jp: 'おいしいです', romaji: 'oishii desu', ar: 'لذيذ', role: 'صفة + فعل الكينونة المهذب' }
+                        ],
+                        roleplay: {
+                            situation: '🍜 تذوقت أول لقمة من الرامن الساخن، والطعم يفوق الخيال!',
+                            npcLineJp: 'お味はいかがですか？',
+                            npcLineAr: 'كيف هو مذاق الطعام؟',
+                            options: [
+                                { textJp: 'これはとてもおいしいです！', textAr: 'هذا لذيذ جداً!', correct: true, feedback: 'عيون الطباخ تلمع من الفرحة! おいしい！ 🌟' },
+                                { textJp: 'わかりません', textAr: 'لا أعرف', correct: false, feedback: 'تذوقه جيداً، إنه لذيذ للغاية! 😋' },
+                                { textJp: 'さようなら', textAr: 'وداعاً', correct: false, feedback: 'أكمل طبقك اللذيذ أولاً! 🥢' }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: 'anime',
+                title: 'الأنمي والمشاعر',
+                icon: '✨',
+                sentences: [
+                    {
+                        id: 'a1',
+                        jp: '日本語が大好きです！',
+                        romaji: 'Nihongo ga daisuki desu!',
+                        ar: 'أنا أحب اللغة اليابانية كثيراً!',
+                        contextNote: 'كلمة 大好き (Daisuki) تعني الإعجاب أو الحب الشديد لشيء أو شخص.',
+                        words: [
+                            { jp: '日本語', romaji: 'Nihongo', ar: 'اللغة اليابانية', role: 'اسم اللغة' },
+                            { jp: 'が', romaji: 'ga', ar: 'أداة الفاعل/المحبوب', role: 'تأتي قبل صفات الحب والقدرة' },
+                            { jp: '大好きです', romaji: 'daisuki desu', ar: 'أحب كثيراً / أعشق', role: 'تعبير عن الشغف' }
+                        ],
+                        roleplay: {
+                            situation: '🎌 سألك موتشي-تشان بحماس: لماذا تتعلم اليابانية كل يوم؟',
+                            npcLineJp: 'どうして日本語を勉強していますか？',
+                            npcLineAr: 'لماذا تدرس اللغة اليابانية؟',
+                            options: [
+                                { textJp: '日本語が大好きです！', textAr: 'لأنني أحب اللغة اليابانية كثيراً!', correct: true, feedback: 'يا سلام! شغفك سيوصلك للاحتراف بسرعة! 🔥🌸' },
+                                { textJp: 'お水をください', textAr: 'أعطني ماءً من فضلك', correct: false, feedback: 'هل عطشت من كثرة الدراسة؟ جرب الإجابة الأخرى! 💧' },
+                                { textJp: 'ここはどこですか', textAr: 'أين أنا؟', correct: false, feedback: 'أنت في عالم موتشي لتعلم اليابانية! 🗺️' }
+                            ]
+                        }
+                    },
+                    {
+                        id: 'a2',
+                        jp: 'すごい！かっこいいですね',
+                        romaji: 'Sugoi! Kakkoii desu ne',
+                        ar: 'مذهل! هذا رائع وجذاب أليس كذلك؟',
+                        contextNote: 'تسمعها كثيراً في الأنمي عند رؤية حركة بطولية أو شيء مدهش!',
+                        words: [
+                            { jp: 'すごい！', romaji: 'Sugoi!', ar: 'مذهل / رائع!', role: 'تعبير دهشة وإعجاب' },
+                            { jp: 'かっこいい', romaji: 'kakkoii', ar: 'رائع / أنيق / بطولي', role: 'صفة للإعجاب' },
+                            { jp: 'ですね', romaji: 'desu ne', ar: 'أليس كذلك؟', role: 'للمشاركة في الرأي' }
+                        ],
+                        roleplay: {
+                            situation: '⚡ قام بطلك المفضل في الأنمي بحركة سيف مذهلة وأنقذ المدينة!',
+                            npcLineJp: '見て見て！あの技を見た？',
+                            npcLineAr: 'انظر انظر! هل رأيت تلك الحركة؟',
+                            options: [
+                                { textJp: 'すごい！かっこいいですね！', textAr: 'مذهل! هذا رائع أليس كذلك؟', correct: true, feedback: 'نعم!! حماسك يطابق حماس الأنمي تماماً! ⚡✨' },
+                                { textJp: 'ごめんなさい', textAr: 'أنا آسف', correct: false, feedback: 'لا داعي للاعتذار، البطل انتصر للتو! 🏆' },
+                                { textJp: 'おやすみ', textAr: 'تصبح على خير', correct: false, feedback: 'لا تنم في منتصف الحلقة الحماسية! 📺' }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: 'travel',
+                title: 'السفر والتسوق',
+                icon: '🚄',
+                sentences: [
+                    {
+                        id: 't1',
+                        jp: 'すみません、駅はどこですか？',
+                        romaji: 'Sumimasen, eki wa doko desu ka?',
+                        ar: 'عذراً، أين تقع المحطة؟',
+                        contextNote: 'ابدأ دائماً بـ すみません (عذراً) للفت انتباه المارة بلطف في اليابان.',
+                        words: [
+                            { jp: 'すみません', romaji: 'Sumimasen', ar: 'عذراً / لو سمحت', role: 'مقدمة مهذبة للسؤال' },
+                            { jp: '駅は', romaji: 'eki wa', ar: 'المحطة (بخصوصها)', role: 'المكان المراد السؤال عنه' },
+                            { jp: 'どこですか', romaji: 'doko desu ka', ar: 'أين تكون؟', role: 'أداة استفهام للمكان' }
+                        ],
+                        roleplay: {
+                            situation: '🗺️ وصلت إلى طوكيو وتبحث عن محطة القطار السريع، ورأيت شرطياً لطيفاً!',
+                            npcLineJp: 'はい、何かお困りですか？',
+                            npcLineAr: 'نعم، هل تحتاج إلى أي مساعدة؟',
+                            options: [
+                                { textJp: 'すみません、駅はどこですか？', textAr: 'عذراً، أين تقع المحطة؟', correct: true, feedback: 'سؤال واضح ومهذب جداً! أشار لك الشرطي نحو المحطة مباشرة! 🚉' },
+                                { textJp: 'いただきます', textAr: 'بسم الله (قبل الأكل)', correct: false, feedback: 'الشرطي لا يقدم الطعام، اسأله عن المحطة! 👮' },
+                                { textJp: 'かわいいですね', textAr: 'لطيف أليس كذلك', correct: false, feedback: 'قد يخجل الشرطي! اسأله أين المحطة! 😅' }
+                            ]
+                        }
+                    },
+                    {
+                        id: 't2',
+                        jp: 'これはいくらですか？',
+                        romaji: 'Kore wa ikura desu ka?',
+                        ar: 'كم سعر هذا؟',
+                        contextNote: 'أشر إلى أي تذكار لطيف واسأل البائع بهذه الجملة البسيطة.',
+                        words: [
+                            { jp: 'これは', romaji: 'Kore wa', ar: 'هذا الشيء', role: 'إشارة للمنتج' },
+                            { jp: 'いくら', romaji: 'ikura', ar: 'كم (للسعر)', role: 'أداة سؤال عن الثمن' },
+                            { jp: 'ですか', romaji: 'desu ka', ar: 'يكون؟ (سؤال)', role: 'صيغة الاستفهام المهذبة' }
+                        ],
+                        roleplay: {
+                            situation: '🧸 أعجبتك دمية قط الحظ الياباني (Maneki-neko) في متجر الهدايا وتريد معرفة سعرها!',
+                            npcLineJp: 'いらっしゃいませ！そちらは人気ですよ。',
+                            npcLineAr: 'أهلاً بك! هذه القطعة مشهورة جداً لدينا.',
+                            options: [
+                                { textJp: 'これはいくらですか？', textAr: 'كم سعر هذا؟', correct: true, feedback: 'رائع! قال لك البائع إن سعرها 500 ين فقط! 💴' },
+                                { textJp: 'おめでとうございます', textAr: 'مبروك لك', correct: false, feedback: 'لم يتزوج البائع اليوم، اسأله عن السعر! 🎉' },
+                                { textJp: 'ただいま', textAr: 'لقد عدت للمنزل', correct: false, feedback: 'هذا متجر هدايا وليس منزلك! 🏠' }
+                            ]
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. إدارة حالة التطبيق (State Management)
+        // ==========================================
+        const state = {
+            currentCatIndex: 0,
+            currentSentenceIndex: 0,
+            currentStep: 1, // 1: استكشف الكلمات، 2: ركّب الجملة، 3: تفاعل في الموقف
+            xp: 0,
+            masteredIds: [], // مصفوفة معرفات الجمل المتقنة
+            showRomaji: true,
+            soundEnabled: true,
+            selectedWordIndex: null,
+            builtWords: [], // الكلمات المختارة في مرحلة التركيب
+            availableTiles: [], // البطاقات المتاحة في مرحلة التركيب
+            roleplayAnswered: false,
+            roleplayCorrect: false
+        };
+
+        // استرجاع التقدم المحفوظ محلياً إن وجد
+        try {
+            const saved = JSON.parse(localStorage.getItem('mochi_jp_progress'));
+            if (saved) {
+                state.xp = saved.xp || 0;
+                state.masteredIds = saved.masteredIds || [];
+            }
+        } catch (e) {
+            console.warn('تعذر قراءة التخزين المحلي');
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('mochi_jp_progress', JSON.stringify({
+                    xp: state.xp,
+                    masteredIds: state.masteredIds
+                }));
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 3. محرك المؤثرات الصوتية اللطيفة (Web Audio API)
+        // ==========================================
+        let audioCtx = null;
+
+        function playTone(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'pop') {
+                    // صوت فقاعة لطيف عند الضغط على كلمة
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else if (type === 'chime') {
+                    // نغمة نجاح متناغمة
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(587.33, now); // D5
+                    osc.frequency.setValueAtTime(783.99, now + 0.1); // G5
+                    osc.frequency.setValueAtTime(1046.50, now + 0.2); // C6
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } else if (type === 'boop') {
+                    // صوت تنبيه لطيف عند الخطأ
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(260, now);
+                    osc.frequency.linearRampToValueAtTime(210, now + 0.18);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'purr') {
+                    // صوت مداعبة موتشي-تشان
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.exponentialRampToValueAtTime(660, now + 0.12);
+                    osc.frequency.exponentialRampToValueAtTime(550, now + 0.25);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                }
+            } catch (err) {
+                // تجاهل أخطاء الصوت في المتصفحات المقيدة
+            }
+        }
+
+        // نطق النص الياباني باستخدام Web Speech API
+        function speakJapanese(text, rate = 0.95) {
+            playTone('pop');
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ja-JP';
+                utterance.rate = rate;
+                utterance.pitch = 1.15; // نبرة ودودة ولطيفة
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // ==========================================
+        // 4. دوال التحكم بالشخصية والتأثيرات البصرية
+        // ==========================================
+        function setMascotMood(mood, speechText) {
+            const happy = document.getElementById('mascot-face-happy');
+            const excited = document.getElementById('mascot-face-excited');
+            const thinking = document.getElementById('mascot-face-thinking');
+            const speechEl = document.getElementById('mascot-speech');
+
+            happy.classList.add('hidden');
+            excited.classList.add('hidden');
+            thinking.classList.add('hidden');
+
+            if (mood === 'excited') excited.classList.remove('hidden');
+            else if (mood === 'thinking') thinking.classList.remove('hidden');
+            else happy.classList.remove('hidden');
+
+            if (speechText) {
+                speechEl.innerHTML = speechText;
+                speechEl.parentElement.classList.remove('animate-pop');
+                void speechEl.parentElement.offsetWidth;
+                speechEl.parentElement.classList.add('animate-pop');
+            }
+        }
+
+        function petMascot() {
+            playTone('purr');
+            const wrapper = document.getElementById('mascot-wrapper');
+            wrapper.classList.add('animate-wiggle');
+            setTimeout(() => wrapper.classList.remove('animate-wiggle'), 500);
+            
+            const cutePhrases = [
+                'مياو~ شكراً على التربيت! هيا نكمل التعلم! 🌸',
+                'أنت طالب رائع جداً! استمر هكذا! (すごい！) ✨',
+                'هل تعلم أنك تتقدم بسرعة مذهلة؟ 💖',
+                'موتشي-تشان فخور بك! اضغط على الكلمات لتسمعها! 🍡'
+            ];
+            const randomPhrase = cutePhrases[Math.floor(Math.random() * cutePhrases.length)];
+            setMascotMood('excited', randomPhrase);
+        }
+
+        function spawnSakuraBurst() {
+            const container = document.getElementById('petals-container');
+            const emojis = ['🌸', '✨', '💖', '🍡'];
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('div');
+                el.className = 'sakura-petal text-xl sm:text-2xl';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = (10 + Math.random() * 80) + 'vw';
+                el.style.animationDuration = (2.2 + Math.random() * 2) + 's';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 4200);
+            }
+        }
+
+        function createAmbientPetals() {
+            const container = document.getElementById('petals-container');
+            setInterval(() => {
+                if (document.hidden) return;
+                const petal = document.createElement('div');
+                petal.className = 'sakura-petal text-sm opacity-60';
+                petal.textContent = '🌸';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (7 + Math.random() * 6) + 's';
+                container.appendChild(petal);
+                setTimeout(() => petal.remove(), 13000);
+            }, 2400);
+        }
+
+        // ==========================================
+        // 5. منطق العرض والتنقل بين المراحل
+        // ==========================================
+        function getCurrentSentence() {
+            return CATEGORIES[state.currentCatIndex].sentences[state.currentSentenceIndex];
+        }
+
+        function toggleSetting(key) {
+            state[key] = !state[key];
+            playTone('pop');
+            updateHeaderUI();
+            renderStage();
+        }
+
+        function updateHeaderUI() {
+            document.getElementById('xp-count').textContent = state.xp;
+            document.getElementById('mastered-badge').textContent = state.masteredIds.length;
+
+            const romajiBtn = document.getElementById('toggle-romaji');
+            if (state.showRomaji) {
+                romajiBtn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold border-2 transition-all flex items-center gap-1 bg-indigo-50 border-indigo-300 text-indigo-700';
+            } else {
+                romajiBtn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold border-2 transition-all flex items-center gap-1 bg-slate-100 border-slate-200 text-slate-400';
+            }
+
+            const soundBtn = document.getElementById('toggle-sound');
+            soundBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
+        }
+
+        function renderCategoryTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = CATEGORIES.map((cat, idx) => {
+                const isActive = idx === state.currentCatIndex;
+                const completedInCat = cat.sentences.filter(s => state.masteredIds.includes(s.id)).length;
+                return `
+                    <button onclick="selectCategory(${idx})"
+                        class="kawaii-btn shrink-0 px-4 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-2 border-2 transition-all ${
+                            isActive 
+                            ? 'bg-pink-500 border-pink-600 text-white shadow-md' 
+                            : 'bg-white border-pink-100 text-slate-700 hover:bg-pink-50'
+                        }">
+                        <span class="text-base sm:text-lg">${cat.icon}</span>
+                        <span>${cat.title}</span>
+                        <span class="text-[11px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-pink-100 text-pink-600'}">
+                            ${completedInCat}/${cat.sentences.length}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderSentenceDots() {
+            const cat = CATEGORIES[state.currentCatIndex];
+            const container = document.getElementById('sentence-dots');
+            container.innerHTML = cat.sentences.map((s, idx) => {
+                const isCurrent = idx === state.currentSentenceIndex;
+                const isMastered = state.masteredIds.includes(s.id);
+                return `
+                    <button onclick="selectSentence(${idx})" title="الجملة ${idx + 1}"
+                        class="h-3.5 rounded-full transition-all flex items-center justify-center ${
+                            isCurrent ? 'w-8 bg-pink-500' : isMastered ? 'w-3.5 bg-emerald-400' : 'w-3.5 bg-slate-200 hover:bg-pink-200'
+                        }">
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(idx) {
+            playTone('pop');
+            state.currentCatIndex = idx;
+            state.currentSentenceIndex = 0;
+            resetSentenceInteraction();
+            renderAll();
+        }
+
+        function selectSentence(idx) {
+            playTone('pop');
+            state.currentSentenceIndex = idx;
+            resetSentenceInteraction();
+            renderAll();
+        }
+
+        function prevSentence() {
+            const cat = CATEGORIES[state.currentCatIndex];
+            if (state.currentSentenceIndex > 0) {
+                selectSentence(state.currentSentenceIndex - 1);
+            } else if (state.currentCatIndex > 0) {
+                state.currentCatIndex--;
+                state.currentSentenceIndex = CATEGORIES[state.currentCatIndex].sentences.length - 1;
+                resetSentenceInteraction();
+                renderAll();
+            }
+        }
+
+        function nextSentence() {
+            const cat = CATEGORIES[state.currentCatIndex];
+            if (state.currentSentenceIndex < cat.sentences.length - 1) {
+                selectSentence(state.currentSentenceIndex + 1);
+            } else if (state.currentCatIndex < CATEGORIES.length - 1) {
+                selectCategory(state.currentCatIndex + 1);
+            } else {
+                // العودة للبداية مع احتفال لطيف
+                selectCategory(0);
+            }
+        }
+
+        function resetSentenceInteraction() {
+            const sentence = getCurrentSentence();
+            state.currentStep = 1;
+            state.selectedWordIndex = null;
+            state.builtWords = [];
+            // خلط بطاقات الكلمات للمرحلة الثانية
+            state.availableTiles = sentence.words
+                .map((w, i) => ({ ...w, uid: i }))
+                .sort(() => Math.random() - 0.5);
+            state.roleplayAnswered = false;
+            state.roleplayCorrect = false;
+        }
+
+        // ==========================================
+        // 6. بناء مراحل التفاعل الثلاث لكل جملة
+        // ==========================================
+        function renderStage() {
+            const sentence = getCurrentSentence();
+            const stageContainer = document.getElementById('interactive-stage');
+            const actionArea = document.getElementById('stage-action-area');
+            const stepIndicator = document.getElementById('step-indicator');
+            const isMastered = state.masteredIds.includes(sentence.id);
+
+            // المرحلة 1: استكشف الجملة والكلمات باللمس
+            if (state.currentStep === 1) {
+                stepIndicator.textContent = 'الخطوة 1 من 3: استكشف الجملة باللمس 👆';
+                stepIndicator.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-pink-100 text-pink-600';
+
+                if (state.selectedWordIndex === null) {
+                    setMascotMood('happy', 'اضغط على <b>أي كلمة يابانية</b> في البطاقة لتكتشف معناها وتسمع نطقها! 🌸');
+                }
+
+                const wordsHtml = sentence.words.map((w, idx) => {
+                    const isSelected = state.selectedWordIndex === idx;
+                    return `
+                        <button onclick="inspectWord(${idx})"
+                            class="kawaii-btn px-4 py-3 rounded-2xl border-2 transition-all flex flex-col items-center gap-1 ${
+                                isSelected 
+                                ? 'bg-pink-500 border-pink-600 text-white scale-105' 
+                                : 'bg-white border-pink-200 hover:border-pink-400 text-slate-800'
+                            }">
+                            <span class="jp-font text-2xl sm:text-3xl font-extrabold tracking-wide">${w.jp}</span>
+                            ${state.showRomaji ? `<span class="text-xs font-bold ${isSelected ? 'text-pink-100' : 'text-indigo-500'}">${w.romaji}</span>` : ''}
+                        </button>
+                    `;
+                }).join('');
+
+                const selectedWord = state.selectedWordIndex !== null ? sentence.words[state.selectedWordIndex] : null;
+
+                stageContainer.innerHTML = `
+                    <div class="flex flex-col items-center text-center gap-4 animate-pop">
+                        <!-- شارة الإتقان إن وجدت -->
+                        ${isMastered ? `<span class="bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-black px-3 py-1 rounded-full">🏅 تم إتقان هذه الجملة</span>` : ''}
+
+                        <!-- أزرار الاستماع للجملة كاملة -->
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="speakJapanese('${sentence.jp}', 0.95)"
+                                class="kawaii-btn sakura-btn text-white font-extrabold px-4 py-2 rounded-2xl text-sm flex items-center gap-2">
+                                <span>🔊</span>
+                                <span>اسمع الجملة</span>
+                            </button>
+                            <button onclick="speakJapanese('${sentence.jp}', 0.6)" title="استماع بطيء كالسلحفاة"
+                                class="kawaii-btn bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 text-teal-700 font-extrabold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5">
+                                <span>🐢</span>
+                                <span>بطيء</span>
+                            </button>
+                        </div>
+
+                        <!-- الكلمات التفاعلية القابلة للنقر -->
+                        <div dir="ltr" class="flex flex-wrap items-center justify-center gap-2.5 my-2">
+                            ${wordsHtml}
+                        </div>
+
+                        <!-- بطاقة تحليل الكلمة المختارة أو الترجمة الكاملة -->
+                        <div class="w-full max-w-lg bg-slate-50 rounded-2xl p-4 border-2 border-slate-200/80 transition-all">
+                            ${selectedWord ? `
+                                <div class="animate-pop">
+                                    <div class="flex items-center justify-center gap-2 mb-1">
+                                        <span class="jp-font text-xl font-black text-pink-600">${selectedWord.jp}</span>
+                                        <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-bold">${selectedWord.role}</span>
+                                    </div>
+                                    <p class="text-base sm:text-lg font-extrabold text-slate-800">${selectedWord.ar}</p>
+                                </div>
+                            ` : `
+                                <p class="text-xs font-bold text-slate-400 mb-1">المعنى الكامل للجملة:</p>
+                                <p class="text-lg sm:text-xl font-black text-slate-800 mb-1">${sentence.ar}</p>
+                                <p class="text-xs font-semibold text-slate-500">💡 ${sentence.contextNote}</p>
+                            `}
+                        </div>
+                    </div>
+                `;
+
+                actionArea.innerHTML = `
+                    <button onclick="goToStep(2)"
+                        class="kawaii-btn sakura-btn text-white font-black px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2">
+                        <span>التالي: ركّب الجملة</span>
+                        <span>🧩</span>
+                    </button>
+                `;
+            }
+
+            // المرحلة 2: لعبة تركيب الجملة (Interactive Sentence Builder)
+            else if (state.currentStep === 2) {
+                stepIndicator.textContent = 'الخطوة 2 من 3: ركّب الجملة بالترتيب 🧩';
+                stepIndicator.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700';
+
+                const isComplete = state.builtWords.length === sentence.words.length;
+                const isCorrectOrder = isComplete && state.builtWords.every((w, i) => w.jp === sentence.words[i].jp);
+
+                const builtHtml = state.builtWords.length > 0 
+                    ? state.builtWords.map((w, idx) => `
+                        <button onclick="removeBuiltWord(${idx})"
+                            class="kawaii-btn bg-indigo-500 text-white px-3.5 py-2 rounded-xl font-bold flex flex-col items-center animate-pop">
+                            <span class="jp-font text-lg sm:text-xl">${w.jp}</span>
+                            ${state.showRomaji ? `<span class="text-[10px] text-indigo-100">${w.romaji}</span>` : ''}
+                        </button>
+                    `).join('')
+                    : `<span class="text-slate-400 text-sm font-bold">اضغط على البطاقات بالأسفل لترتيب الجملة هنا...</span>`;
+
+                const availableHtml = state.availableTiles.map((tile, idx) => `
+                    <button onclick="pickTile(${idx})"
+                        class="kawaii-btn bg-white hover:bg-amber-50 border-2 border-amber-300 text-slate-800 px-4 py-2.5 rounded-2xl font-bold flex flex-col items-center">
+                        <span class="jp-font text-xl sm:text-2xl">${tile.jp}</span>
+                        ${state.showRomaji ? `<span class="text-xs text-slate-500">${tile.romaji}</span>` : ''}
+                    </button>
+                `).join('');
+
+                stageContainer.innerHTML = `
+                    <div class="flex flex-col items-center text-center gap-4 animate-pop">
+                        <div class="bg-amber-50 border-2 border-amber-200 px-4 py-2 rounded-2xl">
+                            <p class="text-xs font-bold text-amber-700">المطلوب تكوينه باليابانية:</p>
+                            <p class="text-base sm:text-lg font-black text-slate-800">${sentence.ar}</p>
+                        </div>
+
+                        <!-- منطقة تجميع الجملة (من اليسار لليمين كما تُكتب اليابانية) -->
+                        <div dir="ltr" class="w-full min-h-[76px] p-3 rounded-2xl border-2 border-dashed ${
+                            isComplete ? (isCorrectOrder ? 'border-emerald-400 bg-emerald-50/70' : 'border-rose-400 bg-rose-50/70') : 'border-indigo-300 bg-indigo-50/40'
+                        } flex flex-wrap items-center justify-center gap-2 transition-all">
+                            ${builtHtml}
+                        </div>
+
+                        <!-- البطاقات المبعثرة -->
+                        <div dir="ltr" class="flex flex-wrap items-center justify-center gap-2.5 mt-1">
+                            ${availableHtml}
+                        </div>
+
+                        ${isComplete && !isCorrectOrder ? `
+                            <div class="flex items-center gap-2 text-rose-600 font-bold text-sm animate-wiggle">
+                                <span>الترتيب يحتاج تعديلاً بسيطاً! اضغط على الكلمات لإعادتها.</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+
+                actionArea.innerHTML = `
+                    <button onclick="goToStep(1)" class="kawaii-btn bg-slate-100 text-slate-600 font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm">
+                        🔙 مراجعة
+                    </button>
+                    <button onclick="goToStep(3)" ${!isCorrectOrder ? 'disabled' : ''}
+                        class="kawaii-btn ${isCorrectOrder ? 'sakura-btn text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'} font-black px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2">
+                        <span>التالي: تفاعل في الموقف!</span>
+                        <span>🎭</span>
+                    </button>
+                `;
+            }
+
+            // المرحلة 3: موقف تفاعلي حي (Live Roleplay Scenario)
+            else if (state.currentStep === 3) {
+                stepIndicator.textContent = 'الخطوة 3 من 3: استخدم الجملة في موقف حي! 🎭';
+                stepIndicator.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
+
+                const rp = sentence.roleplay;
+                const optionsHtml = rp.options.map((opt, idx) => {
+                    let btnClass = 'bg-white hover:bg-pink-50 border-2 border-pink-200 text-slate-800';
+                    if (state.roleplayAnswered && opt.correct) {
+                        btnClass = 'bg-emerald-500 border-emerald-600 text-white scale-[1.02]';
+                    }
+                    return `
+                        <button onclick="answerRoleplay(${idx})"
+                            class="kawaii-btn w-full text-right p-3.5 rounded-2xl transition-all flex items-center justify-between gap-3 ${btnClass}">
+                            <div>
+                                <p dir="ltr" class="jp-font text-lg sm:text-xl font-extrabold text-right">${opt.textJp}</p>
+                                ${state.showRomaji ? `<p class="text-xs font-bold opacity-80 mt-0.5">${opt.textAr}</p>` : ''}
+                            </div>
+                            <span class="text-xl">${state.roleplayAnswered && opt.correct ? '✅' : '💬'}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                stageContainer.innerHTML = `
+                    <div class="flex flex-col gap-3.5 animate-pop">
+                        <!-- وصف الموقف -->
+                        <div class="bg-indigo-50/80 border-2 border-indigo-100 p-3.5 rounded-2xl text-xs sm:text-sm font-bold text-indigo-900 leading-relaxed">
+                            ${rp.situation}
+                        </div>
+
+                        <!-- رسالة الطرف الآخر في المحادثة -->
+                        <div class="flex items-start gap-2.5 bg-slate-100 p-3.5 rounded-2xl rounded-tr-none border border-slate-200">
+                            <button onclick="speakJapanese('${rp.npcLineJp}', 0.95)" class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 text-base hover:scale-110 transition-transform">
+                                🔊
+                            </button>
+                            <div>
+                                <p class="jp-font text-base sm:text-lg font-extrabold text-slate-800">${rp.npcLineJp}</p>
+                                <p class="text-xs font-bold text-slate-500 mt-0.5">${rp.npcLineAr}</p>
+                            </div>
+                        </div>
+
+                        <!-- خيارات الرد -->
+                        <div class="space-y-2.5 mt-1">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                `;
+
+                actionArea.innerHTML = `
+                    <button onclick="goToStep(2)" class="kawaii-btn bg-slate-100 text-slate-600 font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm">
+                        🔙 السابق
+                    </button>
+                    ${state.roleplayCorrect ? `
+                        <button onclick="nextSentence()"
+                            class="kawaii-btn matcha-btn text-white font-black px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2 animate-pop">
+                            <span>الجملة التالية</span>
+                            <span>🚀</span>
+                        </button>
+                    ` : ''}
+                `;
+            }
+        }
+
+        // ==========================================
+        // 7. دوال التفاعل داخل كل مرحلة
+        // ==========================================
+        function inspectWord(idx) {
+            const sentence = getCurrentSentence();
+            const word = sentence.words[idx];
+            state.selectedWordIndex = idx;
+            speakJapanese(word.jp, 0.9);
+            setMascotMood('excited', `الكلمة <b class="jp-font text-pink-600">${word.jp}</b> تعني: <b>"${word.ar}"</b>! ✨`);
+            renderStage();
+        }
+
+        function goToStep(step) {
+            playTone('pop');
+            state.currentStep = step;
+            if (step === 2) {
+                const sentence = getCurrentSentence();
+                state.builtWords = [];
+                state.availableTiles = sentence.words
+                    .map((w, i) => ({ ...w, uid: i }))
+                    .sort(() => Math.random() - 0.5);
+                setMascotMood('thinking', 'هل يمكنك إعادة تركيب الجملة بالترتيب الصحيح؟ أنا واثق بك! 🧩');
+            } else if (step === 3) {
+                setMascotMood('happy', 'الآن حان وقت التطبيق الحقيقي! اختر الرد المناسب للموقف! 🎭');
+            }
+            renderStage();
+        }
+
+        function pickTile(tileIdx) {
+            playTone('pop');
+            const tile = state.availableTiles.splice(tileIdx, 1)[0];
+            state.builtWords.push(tile);
+            speakJapanese(tile.jp, 1.0);
+
+            const sentence = getCurrentSentence();
+            if (state.builtWords.length === sentence.words.length) {
+                const isCorrect = state.builtWords.every((w, i) => w.jp === sentence.words[i].jp);
+                if (isCorrect) {
+                    playTone('chime');
+                    speakJapanese(sentence.jp, 0.95);
+                    setMascotMood('excited', 'مذهل!! ركّبت الجملة بدقة متناهية! 🎉');
+                } else {
+                    playTone('boop');
+                    setMascotMood('thinking', 'أوشكت! اضغط على الكلمات بالأعلى لتعديل ترتيبها. 🐾');
+                }
+            }
+            renderStage();
+        }
+
+        function removeBuiltWord(builtIdx) {
+            playTone('pop');
+            const word = state.builtWords.splice(builtIdx, 1)[0];
+            state.availableTiles.push(word);
+            renderStage();
+        }
+
+        function answerRoleplay(optIdx) {
+            const sentence = getCurrentSentence();
+            const option = sentence.roleplay.options[optIdx];
+
+            if (option.correct) {
+                playTone('chime');
+                speakJapanese(option.textJp, 0.95);
+                state.roleplayAnswered = true;
+                state.roleplayCorrect = true;
+
+                // منح النقاط وإضافة الجملة لدفتر الإتقان لأول مرة
+                const isFirstMastery = !state.masteredIds.includes(sentence.id);
+                if (isFirstMastery) {
+                    state.masteredIds.push(sentence.id);
+                    state.xp += 25;
+                    saveProgress();
+                    spawnSakuraBurst();
+                    setMascotMood('excited', `${option.feedback} <br><span class="text-pink-600">+25 بتلة ساكورا وحصلت على ختم الإتقان! 🌸🏅</span>`);
+                } else {
+                    state.xp += 5;
+                    saveProgress();
+                    setMascotMood('excited', `${option.feedback} <br><span class="text-emerald-600">مراجعة رائعة! (+5 🌸)</span>`);
+                }
+
+                updateHeaderUI();
+                renderCategoryTabs();
+                renderSentenceDots();
+                renderStage();
+            } else {
+                playTone('boop');
+                setMascotMood('thinking', option.feedback);
+                const wrapper = document.getElementById('mascot-wrapper');
+                wrapper.classList.add('animate-wiggle');
+                setTimeout(() => wrapper.classList.remove('animate-wiggle'), 500);
+            }
+        }
+
+        // ==========================================
+        // 8. نافذة دفتر الجمل المتقنة (Notebook Modal)
+        // ==========================================
+        function openNotebook() {
+            playTone('pop');
+            const modal = document.getElementById('notebook-modal');
+            const list = document.getElementById('notebook-list');
+            
+            const allSentences = CATEGORIES.flatMap(c => c.sentences);
+            const masteredList = allSentences.filter(s => state.masteredIds.includes(s.id));
+
+            if (masteredList.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-10">
+                        <div class="text-5xl mb-3">🌱</div>
+                        <p class="font-extrabold text-slate-700 text-base">دفترك لا يزال ينتظر أول جملة متقنة!</p>
+                        <p class="text-xs font-bold text-slate-400 mt-1">أكمل الخطوات الثلاث لأي جملة لتحصل على ختمها الذهبي هنا.</p>
+                    </div>
+                `;
+            } else {
+                list.innerHTML = masteredList.map(s => `
+                    <div class="bg-amber-50/60 border-2 border-amber-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-base">🏅</span>
+                                <p class="jp-font text-lg font-extrabold text-slate-800">${s.jp}</p>
+                            </div>
+                            <p class="text-xs font-bold text-indigo-600 mt-0.5">${s.romaji}</p>
+                            <p class="text-sm font-bold text-slate-700 mt-1">${s.ar}</p>
+                        </div>
+                        <button onclick="speakJapanese('${s.jp}', 0.9)"
+                            class="kawaii-btn bg-white hover:bg-pink-50 border-2 border-pink-200 w-11 h-11 rounded-2xl flex items-center justify-center text-lg shrink-0">
+                            🔊
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNotebook() {
+            playTone('pop');
+            const modal = document.getElementById('notebook-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // إغلاق النافذة عند النقر خارج الصندوق
+        document.getElementById('notebook-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeNotebook();
+        });
+
+        // ==========================================
+        // 9. التهيئة الأولية عند تحميل الصفحة
+        // ==========================================
+        function renderAll() {
+            updateHeaderUI();
+            renderCategoryTabs();
+            renderSentenceDots();
+            renderStage();
+        }
+
+        window.onload = function() {
+            resetSentenceInteraction();
+            renderAll();
+            createAmbientPetals();
+        };
+    </script>
+</body>
+</html>
