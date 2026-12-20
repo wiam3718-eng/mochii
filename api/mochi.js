@@ -25,51 +25,51 @@ export default async function handler(req, res) {
 
   const safeHistory = Array.isArray(history)
     ? history.slice(-6).map((item) => ({
-        role: item.role === 'model' ? 'model' : 'user',
-        parts: [{ text: String(item.text || '').slice(0, 400) }]
+        role: item.role === 'model' || item.role === 'assistant' ? 'assistant' : 'user',
+        content: String(item.text || '').slice(0, 400)
       }))
     : [];
 
-  const contents = [
+  const messages = [
+    { role: 'system', content: systemPrompt },
     ...safeHistory,
-    { role: 'user', parts: [{ text: cleanMessage }] }
+    { role: 'user', content: cleanMessage }
   ];
 
-  try {
-    const endpoint =
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+  const baseUrl = (process.env.zai_base_url || 'https://api.z.ai/api/paas/v4').replace(/\/+$/, '');
+  const model = process.env.zai_model || 'glm-4.5-flash';
+  const endpoint = baseUrl.endsWith('/chat/completions')
+    ? baseUrl
+    : `${baseUrl}/chat/completions`;
 
+  try {
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
+        'Authorization': `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: systemPrompt }]
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 220
-        }
+        model,
+        messages,
+        temperature: 0.7,
+        max_tokens: 220
       })
     });
 
     const data = await response.json();
     if (!response.ok) {
       return res.status(response.status).json({
-        error: data?.error?.message || 'Gemini request failed'
+        error: data?.error?.message || data?.message || 'Z AI request failed'
       });
     }
 
     const reply =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
+      data?.choices?.[0]?.message?.content?.trim() ||
       'مياو~ لم ألتقط الكلمة جيداً، جرّب مرة أخرى 🌸';
 
     return res.status(200).json({ reply });
   } catch (err) {
-    return res.status(500).json({ error: 'Network error talking to Gemini' });
+    return res.status(500).json({ error: 'Network error talking to Z AI' });
   }
 }
