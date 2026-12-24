@@ -36,8 +36,17 @@ export default async function handler(req, res) {
     { role: 'user', content: cleanMessage }
   ];
 
-  const baseUrl = (process.env.zai_base_url || 'https://api.z.ai/api/paas/v4').replace(/\/+$/, '');
-  const model = process.env.zai_model || 'glm-4.5-flash';
+  const baseUrl = (
+    process.env.inworld_base_url ||
+    process.env.zai_base_url ||
+    'https://api.inworld.ai/v1'
+  ).replace(/\/+$/, '');
+
+  const model =
+    process.env.inworld_model ||
+    process.env.zai_model ||
+    'inworld-realtime';
+
   const endpoint = baseUrl.endsWith('/chat/completions')
     ? baseUrl
     : `${baseUrl}/chat/completions`;
@@ -64,24 +73,22 @@ export default async function handler(req, res) {
     } catch {}
 
     if (!response.ok) {
-      console.error('ZAI_401_DEBUG', {
-        status: response.status,
-        endpoint,
-        model,
-        keyLen: apiKey.length,
-        body: rawText.slice(0, 300)
-      });
       return res.status(response.status).json({
-        error: data?.error?.message || data?.message || rawText.slice(0, 200) || 'Unauthorized'
+        error:
+          data?.error?.message ||
+          data?.message ||
+          rawText.slice(0, 200) ||
+          'Provider request failed'
       });
     }
 
     const reply =
       data?.choices?.[0]?.message?.content?.trim() ||
+      data?.reply?.trim() ||
       'مياو~ لم ألتقط الكلمة جيداً، جرّب مرة أخرى 🌸';
 
     return res.status(200).json({ reply });
   } catch (err) {
-    return res.status(500).json({ error: 'Network error talking to Z AI' });
+    return res.status(500).json({ error: 'Network error talking to AI provider' });
   }
 }
