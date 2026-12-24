@@ -3,7 +3,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.aiapi;
+  const apiKey = (process.env.aiapi || '').trim();
   if (!apiKey) {
     return res.status(500).json({ error: 'Missing aiapi env variable' });
   }
@@ -57,10 +57,22 @@ export default async function handler(req, res) {
       })
     });
 
-    const data = await response.json();
+    const rawText = await response.text();
+    let data = {};
+    try {
+      data = JSON.parse(rawText);
+    } catch {}
+
     if (!response.ok) {
+      console.error('ZAI_401_DEBUG', {
+        status: response.status,
+        endpoint,
+        model,
+        keyLen: apiKey.length,
+        body: rawText.slice(0, 300)
+      });
       return res.status(response.status).json({
-        error: data?.error?.message || data?.message || 'Z AI request failed'
+        error: data?.error?.message || data?.message || rawText.slice(0, 200) || 'Unauthorized'
       });
     }
 
