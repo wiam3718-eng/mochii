@@ -1,63 +1,66 @@
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = (process.env.aiapi || '').trim();
+  // OPENROUTER_API_KEY هو الاسم الموصى به. aiapi مدعوم للتوافق مع إعدادك الحالي.
+  const apiKey = (process.env.OPENROUTER_API_KEY || process.env.aiapi || '').trim();
   if (!apiKey) {
-    return res.status(500).json({ error: 'Missing aiapi env variable' });
+    return res.status(500).json({
+      error: 'مفتاح OpenRouter غير مضبوط. أضف OPENROUTER_API_KEY أو aiapi في Vercel.'
+    });
   }
 
-  const { message = '', history = [], knownWords = [], mood = 'happy' } = req.body || {};
-  const cleanMessage = String(message).trim();
+  const body = req.body || {};
+  const cleanMessage = String(body.message || '').trim();
   if (!cleanMessage) {
     return res.status(400).json({ error: 'Empty message' });
   }
 
+  const mood = String(body.mood || 'happy').slice(0, 40);
+  const knownWords = Array.isArray(body.knownWords) ? body.knownWords : [];
+  const history = Array.isArray(body.history) ? body.history : [];
+
   const systemPrompt = [
     'أنت "موتشي-تشان"، رفيق ياباني لطيف وقصير الكلام.',
     `حالتك الحالية: ${mood}.`,
-    `كلمات يعرفها المستخدم: ${knownWords.slice(-20).join('، ') || 'لا توجد بعد'}.`,
+    `كلمات يعرفها المستخدم: ${knownWords.slice(-20).map(word => String(word).slice(0, 80)).join('، ') || 'لا توجد بعد'}.`,
     'تحدث بالعربية البسيطة مع إدخال كلمة أو جملة يابانية قصيرة جداً ونطقها.',
     'إذا أخطأ المستخدم في اليابانية، صحّح له بلطف في سطر واحد دون محاضرة.',
     'اجعل الرد أقل من 3 أسطر.'
   ].join('\n');
 
-  const safeHistory = Array.isArray(history)
-    ? history.slice(-6).map((item) => ({
-        role: item.role === 'model' || item.role === 'assistant' ? 'assistant' : 'user',
-        content: String(item.text || '').slice(0, 400)
-      }))
-    : [];
+  const safeHistory = history.slice(-6).map((item) => ({
+    role: item && (item.role === 'model' || item.role === 'assistant') ? 'assistant' : 'user',
+    content: String((item && item.text) || '').slice(0, 400)
+  })).filter(item => item.content);
 
   const messages = [
     { role: 'system', content: systemPrompt },
     ...safeHistory,
-    { role: 'user', content: cleanMessage }
+    { role: 'user', content: cleanMessage.slice(0, 4000) }
   ];
 
-  const baseUrl = (
-    process.env.inworld_base_url ||
-    process.env.zai_base_url ||
-    'https://api.inworld.ai/v1'
-  ).replace(/\/+$/, '');
-
-  const model =
-    process.env.inworld_model ||
-    process.env.zai_model ||
-    'inworld-realtime';
-
+  // OpenRouter متوافق مع واجهة OpenAI الخاصة بـ Chat Completions.
+  const baseUrl = (process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/+$/, '');
   const endpoint = baseUrl.endsWith('/chat/completions')
     ? baseUrl
     : `${baseUrl}/chat/completions`;
+  const model = (process.env.OPENROUTER_MODEL || 'openai/gpt-4o-mini').trim();
+
+  const headers = {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${apiKey}`
+  };
+  const appUrl = process.env.APP_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '');
+  if (appUrl) headers['HTTP-Referer'] = appUrl;
+  headers['X-Title'] = 'Mochii';
 
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
+      headers,
       body: JSON.stringify({
         model,
         messages,
@@ -70,25 +73,25 @@ export default async function handler(req, res) {
     let data = {};
     try {
       data = JSON.parse(rawText);
-    } catch {}
+    } catch {
+      data = {};
+    }
 
     if (!response.ok) {
+      const providerMessage = data?.error?.message || data?.message || rawText.slice(0, 300);
       return res.status(response.status).json({
-        error:
-          data?.error?.message ||
-          data?.message ||
-          rawText.slice(0, 200) ||
-          'Provider request failed'
+        error: providerMessage || `OpenRouter request failed (${response.status})`
       });
     }
 
-    const reply =
-      data?.choices?.[0]?.message?.content?.trim() ||
-      data?.reply?.trim() ||
-      'مياو~ لم ألتقط الكلمة جيداً، جرّب مرة أخرى 🌸';
+    const reply = data?.choices?.[0]?.message?.content?.trim();
+    if (!reply) {
+      return res.status(502).json({ error: 'استجاب OpenRouter دون نص صالح. تحقق من النموذج المحدد.' });
+    }
 
     return res.status(200).json({ reply });
   } catch (err) {
-    return res.status(500).json({ error: 'Network error talking to AI provider' });
+    console.error('Mochii OpenRouter request failed:', err);
+    return res.status(502).json({ error: 'تعذر الاتصال بـ OpenRouter. تحقق من الشبكة ثم حاول مجدداً.' });
   }
 }
